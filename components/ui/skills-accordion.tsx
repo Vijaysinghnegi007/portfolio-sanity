@@ -48,8 +48,8 @@ export function SkillsAccordion({ categories }: SkillsAccordionProps) {
                 </span>
               </div>
               {/* Arrow */}
-              <span className=" flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background group-data-[state=open]:rotate-90 group-data-[state=open]:border-foreground group-data-[state=open]:bg-foreground group-data-[state=open]:text-background sm:h-14 sm:w-14 ">
-                <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
+              <span className=" flex h-12 w-12 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary group-hover:text-secondary group-active:rotate-90 group-active:bg-primary group-active:text-secondary data-[state=open]:rotate-90 data-[state=open]:bg-primary data-[state=open]:text-secondary">
+                <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6 " />
               </span>
             </div>
           </AccordionTrigger>
