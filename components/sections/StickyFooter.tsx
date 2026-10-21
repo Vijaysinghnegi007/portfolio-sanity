@@ -1,3 +1,4 @@
+"use client";
 import { motion, useReducedMotion } from "motion/react";
 import FooterLink from "@/components/ui/FooterLink";
 
@@ -67,7 +68,7 @@ export default function StickyFooter() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="select-none whitespace-nowrap text-[24vw] font-bold leading-[0.8] tracking-[-0.085em] sm:text-[22vw] lg:text-[20vw]"
+          className="select-none whitespace-nowrap text-[20vw] font-bold leading-[0.8] tracking-[-0.085em] sm:text-[22vw] lg:text-[18vw]"
         >
           LET&apos;S TALK
         </motion.div>
