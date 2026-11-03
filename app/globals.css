@@ -145,3 +145,25 @@
     @apply border-b border-border;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes footerRise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .footer-animate {
+    animation: footerRise 1s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  video {
+    display: none !important;
+  }
+}

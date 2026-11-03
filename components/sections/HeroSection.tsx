@@ -4,6 +4,7 @@ import { HERO_QUERY } from "@/sanity/lib/queries";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import { urlFor } from "@/sanity/lib/image";
 import { ProfileImage } from "./ProfileImage";
+import { Mail, MapPin } from "lucide-react";
 
 async function HeroSection() {
   const { data: profile } = await sanityFetch({ query: HERO_QUERY });
@@ -93,20 +94,18 @@ async function HeroSection() {
               <div className="flex flex-wrap gap-4 @md/hero:gap-6 pt-4 text-xs @md/hero:text-sm text-muted-foreground">
                 {profile.email && (
                   <div className="flex items-center gap-2">
-                    <span>📧</span>
+                    <span>
+                      <Mail />
+                    </span>
                     <span className="truncate">{profile.email}</span>
                   </div>
                 )}
                 {profile.location && (
                   <div className="flex items-center gap-2">
-                    <span>📍</span>
+                    <span>
+                      <MapPin />
+                    </span>
                     <span>{profile.location}</span>
-                  </div>
-                )}
-                {profile.availability && (
-                  <div className="flex items-center gap-2">
-                    <span>✅</span>
-                    <span>{profile.availability}</span>
                   </div>
                 )}
               </div>

@@ -2,38 +2,44 @@ import HeroSection from "./sections/HeroSection";
 import AboutSection from "./sections/AboutSection";
 import SkillsSection from "./sections/SkillsSection";
 import ProjectsSection from "./sections/ProjectsSection";
-import StickyFooter from "./sections/StickyFooter";
+import Footer from "./sections/Footer";
+import PortfolioNavigation from "./PortfolioNavigation";
 
 function PortfolioContent() {
   return (
     <>
       <main id="top" className="relative z-10">
-        {/* Layer 1: Hero */}
-        <div className="sticky top-0 z-10 h-screen bg-background">
+        <section className="relative z-10 min-h-screen bg-background">
           <HeroSection />
-        </div>
+        </section>
 
-        {/* Layer 2: About */}
-        <div className="sticky top-0 z-20 -mt-px min-h-screen bg-background">
+        <section
+          id="about"
+          className="relative z-20 scroll-mt-20 bg-background"
+        >
           <AboutSection />
-        </div>
+        </section>
 
-        {/* Layer 3: Skills */}
-        <div className="relative z-30 -mt-px min-h-screen bg-background">
+        <section
+          id="skills"
+          className="relative z-30 scroll-mt-20 bg-background"
+        >
           <SkillsSection />
-        </div>
+        </section>
 
-        {/* Layer 4: Projects */}
-        <div
+        <section
           id="projects"
-          className="sticky top-0 z-40 -mt-px min-h-screen bg-background"
+          className="relative z-40 scroll-mt-20 bg-background"
         >
           <ProjectsSection />
-        </div>
+        </section>
       </main>
 
-      {/* Reveals beneath the portfolio content */}
-      <StickyFooter />
+      <section id="contact" className="scroll-mt-20">
+        <Footer />
+      </section>
+
+      <PortfolioNavigation />
     </>
   );
 }
