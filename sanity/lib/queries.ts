@@ -60,18 +60,21 @@ export const SKILLS_QUERY = defineQuery(
 );
 
 export const PROJECTS_QUERY = defineQuery(
-  `*[_type == "projects"] | order(featured desc, order asc){
-  _id,
-  title,
-  tagline,
-  category,
-  coverImage,
-  technologies[]->{name, category},
-  liveUrl,
-  githubUrl,
-  featured,
-  order
-}`,
+  ` *[_type == "projects" && featured == true]
+  | order(order asc) {
+    _id,
+    title,
+    "slug": slug.current,
+    tagline,
+    category,
+    technologies[]-> {
+      _id,
+      title
+    },
+    liveUrl,
+    githubUrl
+  }
+`,
 );
 
 export const EXPERIENCE_QUERY = defineQuery(

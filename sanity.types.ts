@@ -881,10 +881,11 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROJECTS_QUERY
-// Query: *[_type == "projects"] | order(featured desc, order asc){  _id,  title,  tagline,  category,  coverImage,  technologies[]->{name, category},  liveUrl,  githubUrl,  featured,  order}
+// Query: *[_type == "projects" && featured == true]  | order(order asc) {    _id,    title,    "slug": slug.current,    tagline,    category,    technologies[]-> {      _id,      title    },    liveUrl,    githubUrl  }
 export type PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
+  slug: string | null;
   tagline: string | null;
   category:
     | "ai-ml"
@@ -899,35 +900,12 @@ export type PROJECTS_QUERY_RESULT = Array<{
     | "other"
     | "web-app"
     | null;
-  coverImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  } | null;
   technologies: Array<{
-    name: string | null;
-    category:
-      | "ai-ml"
-      | "backend"
-      | "cloud"
-      | "database"
-      | "design"
-      | "devops"
-      | "frontend"
-      | "mobile"
-      | "other"
-      | "soft-skills"
-      | "testing"
-      | "tools"
-      | null;
+    _id: string;
+    title: null;
   }> | null;
   liveUrl: string | null;
   githubUrl: string | null;
-  featured: boolean | null;
-  order: number | null;
 }>;
 
 // Source: sanity/lib/queries.ts
@@ -998,7 +976,7 @@ declare module "@sanity/client" {
     '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
     '*[_type == "testimonial" && featured == true] | order(order asc){\n  _id,\n  name,\n  position,\n  company,\n  testimonial,\n  rating,\n  date,\n  avatar,\n  companyLogo,\n  linkedinUrl\n}': TESTIMONIALS_QUERY_RESULT;
     '*[_type == "skills"] | order(category asc, name asc){\n  _id,\n  name,\n  category,\n  proficiency,\n  percentage,\n  color\n}': SKILLS_QUERY_RESULT;
-    '*[_type == "projects"] | order(featured desc, order asc){\n  _id,\n  title,\n  tagline,\n  category,\n  coverImage,\n  technologies[]->{name, category},\n  liveUrl,\n  githubUrl,\n  featured,\n  order\n}': PROJECTS_QUERY_RESULT;
+    ' *[_type == "projects" && featured == true]\n  | order(order asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    tagline,\n    category,\n    technologies[]-> {\n      _id,\n      title\n    },\n    liveUrl,\n    githubUrl\n  }\n': PROJECTS_QUERY_RESULT;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERY_RESULT;
   }
 }

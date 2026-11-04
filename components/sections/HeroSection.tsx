@@ -15,7 +15,7 @@ async function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6  overflow-hidden"
+      className="relative min-h-max flex items-center justify-center px-6 py-20 overflow-hidden"
     >
       {/* <BackgroundRippleEffect /> */}
 
