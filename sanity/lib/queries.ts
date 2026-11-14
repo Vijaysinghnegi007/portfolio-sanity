@@ -33,20 +33,31 @@ export const ABOUT_QUERY = defineQuery(
 }`,
 );
 
-export const TESTIMONIALS_QUERY = defineQuery(
-  `*[_type == "testimonial" && featured == true] | order(order asc){
-  _id,
-  name,
-  position,
-  company,
-  testimonial,
-  rating,
-  date,
-  avatar,
-  companyLogo,
-  linkedinUrl
-}`,
-);
+export const TESTIMONIALS_QUERY = `
+  *[_type == "testimonial"]
+  | order(order asc, date desc) {
+    _id,
+    name,
+    position,
+    company,
+    testimonial,
+    rating,
+    date,
+    linkedinUrl,
+    featured,
+    order,
+
+    "avatar": {
+      "url": avatar.asset->url,
+      "alt": coalesce(avatar.alt, name)
+    },
+
+    "companyLogo": {
+      "url": companyLogo.asset->url,
+      "alt": coalesce(companyLogo.alt, company)
+    }
+  }
+`;
 
 export const SKILLS_QUERY = defineQuery(
   `*[_type == "skills"] | order(category asc, name asc){
