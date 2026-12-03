@@ -18,6 +18,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-sanity-beta.vercel.app/"),
 
+  verification: {
+    google: "AWjaGj3olSMXs840OTopcRx2B6_Wv58ZyOdot_a4BuE",
+  },
+
   title: {
     default: "Vijay Singh Negi | Frontend Developer & Web Designer",
     template: "%s | Vijay Singh Negi",
