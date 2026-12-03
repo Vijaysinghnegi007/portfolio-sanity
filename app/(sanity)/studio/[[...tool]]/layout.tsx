@@ -1,6 +1,9 @@
 export const metadata = {
-  title: " Protfolio",
-  description: "next js protfolio website with sanity cms",
+  title: "Sanity Studio",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({
