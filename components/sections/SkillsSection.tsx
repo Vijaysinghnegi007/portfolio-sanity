@@ -93,12 +93,12 @@ async function SkillsSection() {
         <div className="mb-16 grid grid-cols-1 items-start gap-8 md:mb-24 md:grid-cols-12 md:gap-12">
           {/* Main heading */}
           <div className="flex flex-col items-start text-left md:col-span-8">
-            <span className="mb-4 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+            {/* <span className="mb-4 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
               {"// TECHNICAL SKILLS & TOOLKIT"}
-            </span>
+            </span> */}
 
             <h2 className="font-sans text-4xl leading-[1.1] font-bold tracking-tight uppercase select-none md:text-5xl">
-              <span className="text-primary">SKILLS &amp; TOOLS</span>{" "}
+              <span className="text-primary">SKILLS &amp; TOOLS</span>
               <span className="text-foreground">
                 TO BUILD, DESIGN, AND SHIP GREAT PRODUCTS
               </span>
@@ -107,7 +107,7 @@ async function SkillsSection() {
 
           {/* Supporting description */}
           <div className="flex flex-col justify-end pt-2 text-left font-sans md:col-span-4 md:pt-14">
-            <p className="max-w-sm text-sm leading-relaxed font-light text-muted-foreground">
+            <p className="text-muted-foreground leading-relaxed mb-4">
               A curated set of technologies and practices I use every day — from
               frontend frameworks and CMS tooling to databases, version control,
               and the soft skills that keep collaboration smooth.

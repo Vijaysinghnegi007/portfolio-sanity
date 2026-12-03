@@ -15,24 +15,18 @@ async function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="dark relative isolate overflow-hidden border-y border-white/[0.08] bg-background text-foreground"
+      className="relative isolate overflow-hidden bg-background text-foreground"
     >
-      {/* Vertical grid background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[length:160px_100%]"
-      />
-
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         {/* Section heading */}
         <div className="mb-10">
-          <span className="mb-3 block font-mono text-[9px] tracking-[0.16em] text-muted-foreground">
+          {/* <span className="mb-4 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
             // TESTIMONIALS
-          </span>
+          </span> */}
 
           <h2
             id="testimonials-heading"
-            className="max-w-xl text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.12] tracking-[-0.045em] text-foreground"
+            className="max-w-3xl text-4xl font-bold capitalize tracking-tight text-foreground sm:text-6xl"
           >
             What our customers say
             <br className="hidden sm:block" />
@@ -40,7 +34,6 @@ async function TestimonialsSection() {
           </h2>
         </div>
 
-        {/* Testimonials slider */}
         <TestimonialsSlider testimonials={testimonials} />
       </div>
     </section>

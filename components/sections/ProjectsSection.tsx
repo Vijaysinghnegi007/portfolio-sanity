@@ -46,11 +46,7 @@ async function ProjectsSection() {
     >
       <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-6 sm:pt-24 lg:px-20">
         <header className="mb-12 sm:mb-16 lg:mb-20">
-          <span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
-            03 / Portfolio
-          </span>
-
-          <h2 className="mt-2 text-4xl font-bold tracking-tight sm:text-6xl">
+          <h2 className=" text-4xl font-bold tracking-tight sm:text-6xl">
             Featured Works
           </h2>
         </header>

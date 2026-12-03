@@ -826,35 +826,6 @@ export type ABOUT_QUERY_RESULT =
   | null;
 
 // Source: sanity/lib/queries.ts
-// Variable: TESTIMONIALS_QUERY
-// Query: *[_type == "testimonial" && featured == true] | order(order asc){  _id,  name,  position,  company,  testimonial,  rating,  date,  avatar,  companyLogo,  linkedinUrl}
-export type TESTIMONIALS_QUERY_RESULT = Array<{
-  _id: string;
-  name: string | null;
-  position: string | null;
-  company: string | null;
-  testimonial: string | null;
-  rating: number | null;
-  date: string | null;
-  avatar: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    _type: "image";
-  } | null;
-  companyLogo: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  linkedinUrl: string | null;
-}>;
-
-// Source: sanity/lib/queries.ts
 // Variable: SKILLS_QUERY
 // Query: *[_type == "skills"] | order(category asc, name asc){  _id,  name,  category,  proficiency,  percentage,  color}
 export type SKILLS_QUERY_RESULT = Array<{
@@ -974,7 +945,6 @@ declare module "@sanity/client" {
   interface SanityQueries {
     '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}': HERO_QUERY_RESULT;
     '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
-    '*[_type == "testimonial" && featured == true] | order(order asc){\n  _id,\n  name,\n  position,\n  company,\n  testimonial,\n  rating,\n  date,\n  avatar,\n  companyLogo,\n  linkedinUrl\n}': TESTIMONIALS_QUERY_RESULT;
     '*[_type == "skills"] | order(category asc, name asc){\n  _id,\n  name,\n  category,\n  proficiency,\n  percentage,\n  color\n}': SKILLS_QUERY_RESULT;
     ' *[_type == "projects" && featured == true]\n  | order(order asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    tagline,\n    category,\n    technologies[]-> {\n      _id,\n      title\n    },\n    liveUrl,\n    githubUrl\n  }\n': PROJECTS_QUERY_RESULT;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERY_RESULT;
