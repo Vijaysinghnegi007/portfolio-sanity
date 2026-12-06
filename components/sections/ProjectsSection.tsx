@@ -42,7 +42,7 @@ async function ProjectsSection() {
   return (
     <section
       id="works"
-      className="relative border-t border-white/10 bg-[#080808] text-white"
+      className="relative border-t border-white/10 bg-foreground text-white"
     >
       <div className="mx-auto max-w-7xl px-5 pt-20 sm:px-6 sm:pt-24 lg:px-20">
         <header className="mb-12 sm:mb-16 lg:mb-20">
@@ -66,7 +66,7 @@ async function ProjectsSection() {
               key={project._id}
               id={`project-${project.slug}`}
               style={{ zIndex: index + 1 }}
-              className="group sticky top-0 grid min-h-screen grid-cols-1 content-center items-center gap-6 border-t border-white/10 bg-[#080808] px-5 py-16 sm:gap-8 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-20"
+              className="group sticky top-0 grid min-h-screen grid-cols-1 content-center items-center gap-6 border-t border-white/10 bg-foreground px-5 py-16 sm:gap-8 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-20"
             >
               {/* Project information */}
               <div className="mx-auto w-full max-w-7xl space-y-5 lg:col-span-4">
@@ -115,7 +115,7 @@ async function ProjectsSection() {
               </div>
 
               {/* Project preview */}
-              <div className="relative mx-auto flex min-h-64 w-full max-w-7xl items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 lg:col-span-8 lg:min-h-[55vh]">
+              <div className="relative mx-auto flex min-h-64 w-full max-w-7xl items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-foreground lg:col-span-8 lg:min-h-[55vh]">
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}

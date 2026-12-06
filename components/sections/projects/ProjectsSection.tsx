@@ -1,0 +1,63 @@
+import { sanityFetch } from "@/sanity/lib/live";
+import { PROJECTS_QUERY } from "@/sanity/lib/queries";
+
+import ProjectCard from "./ProjectCard";
+import type { Project } from "./types";
+
+async function ProjectsSection() {
+  const { data } = await sanityFetch({
+    query: PROJECTS_QUERY,
+  });
+
+  const projects = (data ?? []) as Project[];
+
+  if (projects.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      id="works"
+      aria-labelledby="projects-heading"
+      className="relative bg-background text-foreground"
+    >
+      {/* Section introduction */}
+      <div className="mx-auto max-w-screen-2xl px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-32 lg:px-16 lg:pt-40">
+        <div className="space-y-5">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--projects-accent)]">
+            Selected Work
+          </p>
+
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <h2
+              id="projects-heading"
+              className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-7xl"
+            >
+              Featured Works
+              <span className="text-[var(--projects-accent)]">.</span>
+            </h2>
+
+            <p className="max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
+              A collection of projects focused on thoughtful design, modern
+              technologies and meaningful digital experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Featured projects */}
+      <div className="relative">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project._id}
+            project={project}
+            index={index}
+            total={projects.length}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default ProjectsSection;

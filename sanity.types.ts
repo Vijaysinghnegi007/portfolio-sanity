@@ -852,11 +852,11 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROJECTS_QUERY
-// Query: *[_type == "projects" && featured == true]  | order(order asc) {    _id,    title,    "slug": slug.current,    tagline,    category,    technologies[]-> {      _id,      title    },    liveUrl,    githubUrl  }
+// Query: *[_type == "projects" && featured == true]    | order(order asc) {      _id,      title,      slug,      tagline,      category,      technologies[]-> {        _id,        title      },      liveUrl,      githubUrl,      featured,      order    }
 export type PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
-  slug: string | null;
+  slug: Slug | null;
   tagline: string | null;
   category:
     | "ai-ml"
@@ -877,6 +877,8 @@ export type PROJECTS_QUERY_RESULT = Array<{
   }> | null;
   liveUrl: string | null;
   githubUrl: string | null;
+  featured: true;
+  order: number | null;
 }>;
 
 // Source: sanity/lib/queries.ts
@@ -946,7 +948,7 @@ declare module "@sanity/client" {
     '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}': HERO_QUERY_RESULT;
     '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
     '*[_type == "skills"] | order(category asc, name asc){\n  _id,\n  name,\n  category,\n  proficiency,\n  percentage,\n  color\n}': SKILLS_QUERY_RESULT;
-    ' *[_type == "projects" && featured == true]\n  | order(order asc) {\n    _id,\n    title,\n    "slug": slug.current,\n    tagline,\n    category,\n    technologies[]-> {\n      _id,\n      title\n    },\n    liveUrl,\n    githubUrl\n  }\n': PROJECTS_QUERY_RESULT;
+    ' *[_type == "projects" && featured == true]\n    | order(order asc) {\n      _id,\n      title,\n      slug,\n      tagline,\n      category,\n      technologies[]-> {\n        _id,\n        title\n      },\n      liveUrl,\n      githubUrl,\n      featured,\n      order\n    }\n': PROJECTS_QUERY_RESULT;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERY_RESULT;
   }
 }
