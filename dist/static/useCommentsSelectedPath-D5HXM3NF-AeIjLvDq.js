@@ -1,1 +1,0 @@
-import{a as e}from"./rolldown-runtime-B0Z9INg1.js";import{v as t}from"./_singletons-DgQEWNd6.js";import{n}from"./jsx-runtime-DRWCsZ0I.js";var r=e(n(),1);function i(){let e=(0,r.useContext)(t);if(!e)throw Error(`useCommentsSelectedPath: missing context value`);return e}export{i as t};
