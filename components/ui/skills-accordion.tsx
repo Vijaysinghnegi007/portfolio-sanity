@@ -100,7 +100,7 @@ export function SkillsAccordion({ categories }: SkillsAccordionProps) {
                   {/* Skills List */}
                   <div>
                     <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                      // CORE TOOLKIT
+                      {"// CORE TOOLKIT"}
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2">

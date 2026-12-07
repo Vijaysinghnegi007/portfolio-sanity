@@ -25,10 +25,6 @@ function ExternalLinkIcon() {
   );
 }
 
-/**
- * Formats category names.
- * Example: ai-ml -> Ai Ml
- */
 function formatCategory(category: string) {
   return category
     .split("-")
@@ -36,16 +32,13 @@ function formatCategory(category: string) {
     .join(" ");
 }
 
-/**
- * Only allow valid HTTP/HTTPS external URLs.
- */
 function getSafeExternalUrl(value?: string | null) {
   if (!value) return null;
 
   try {
     const url = new URL(value);
 
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
+    if (!["https:", "http:"].includes(url.protocol)) {
       return null;
     }
 
@@ -55,9 +48,6 @@ function getSafeExternalUrl(value?: string | null) {
   }
 }
 
-/**
- * Displays project technologies.
- */
 function TechnologyList({ technologies }: { technologies: Technology[] }) {
   if (!technologies.length) return null;
 
@@ -66,7 +56,7 @@ function TechnologyList({ technologies }: { technologies: Technology[] }) {
       {technologies.map((technology) => (
         <li
           key={technology._id}
-          className="rounded-full border border-border px-3 py-1.5 font-mono text-xs text-muted-foreground"
+          className="rounded-full border border-border bg-card/50 px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-[var(--projects-accent)] hover:text-foreground"
         >
           {technology.title}
         </li>
@@ -75,9 +65,166 @@ function TechnologyList({ technologies }: { technologies: Technology[] }) {
   );
 }
 
-/**
- * Individual project card.
- */
+function ProjectVisual({
+  project,
+  index,
+  total,
+  category,
+  technologies,
+  liveUrl,
+}: {
+  project: Project;
+  index: number;
+  total: number;
+  category: string;
+  technologies: Technology[];
+  liveUrl: string | null;
+}) {
+  return (
+    <div
+      className="
+        group/visual relative isolate flex aspect-[16/11]
+        w-full items-center justify-center overflow-hidden
+        rounded-2xl border border-border bg-card
+        p-5 sm:p-8 lg:p-10
+      "
+    >
+      {/* Background decoration */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute inset-0
+          bg-[radial-gradient(ellipse_at_50%_45%,var(--projects-glow),transparent_70%)]
+        "
+      />
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute -right-20 -top-20
+          size-64 rounded-full border border-border/70
+        "
+      />
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute -bottom-32 -left-20
+          size-80 rounded-full border border-border/70
+        "
+      />
+
+      {/* Main visual */}
+      <div
+        className="
+          relative z-10 w-full max-w-xl
+          rounded-xl border border-border
+          bg-background/90 p-5 shadow-2xl
+          backdrop-blur-xl sm:p-7
+        "
+      >
+        {/* Browser-style header */}
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="flex items-center gap-2">
+            <span className="size-2 rounded-full bg-[var(--projects-accent)]" />
+            <span className="size-2 rounded-full bg-muted-foreground/40" />
+            <span className="size-2 rounded-full bg-muted-foreground/20" />
+          </div>
+
+          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            Project / {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+
+        {/* Project identity */}
+        <div className="space-y-5 py-7">
+          <div className="space-y-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--projects-accent)]">
+              {category}
+            </p>
+
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-sm font-medium text-foreground">
+                Technology Stack
+              </span>
+
+              <span className="font-mono text-xs text-muted-foreground">
+                {String(technologies.length).padStart(2, "0")} Tools
+              </span>
+            </div>
+          </div>
+
+          {/* Technology visualization */}
+          <div className="grid grid-cols-2 gap-3">
+            {technologies.length > 0 ? (
+              technologies.slice(0, 4).map((technology, techIndex) => (
+                <div
+                  key={technology._id}
+                  className="
+                    flex min-h-16 items-center gap-3
+                    rounded-lg border border-border
+                    bg-card/70 p-3
+                    transition-colors
+                    group-hover/visual:border-[var(--projects-accent)]/40
+                  "
+                >
+                  <span className="font-mono text-xs text-[var(--projects-accent)]">
+                    0{techIndex + 1}
+                  </span>
+
+                  <span className="truncate text-xs font-medium text-foreground">
+                    {technology.title}
+                  </span>
+                </div>
+              ))
+            ) : (
+              <div className="col-span-2 rounded-lg border border-dashed border-border p-5 text-center text-xs text-muted-foreground">
+                Technology details coming soon
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="flex items-center justify-between border-t border-border pt-4">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            Selected Work
+          </span>
+
+          <span className="font-mono text-xs text-muted-foreground">
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
+          </span>
+        </div>
+      </div>
+
+      {/* Bottom action */}
+      {liveUrl && (
+        <a
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${project.title ?? "project"} live website`}
+          className="
+            absolute bottom-4 right-4 z-20
+            inline-flex min-h-10 items-center gap-2
+            rounded-full border border-border
+            bg-background px-4 py-2
+            text-xs font-medium text-foreground
+            transition-colors hover:border-[var(--projects-accent)]
+            hover:text-[var(--projects-accent)]
+            focus-visible:outline-2 focus-visible:outline-offset-4
+            focus-visible:outline-[var(--projects-accent)]
+          "
+        >
+          Explore
+          <ExternalLinkIcon />
+        </a>
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({ project, index, total }: ProjectCardProps) {
   const technologies =
     project.technologies?.filter((technology): technology is Technology =>
@@ -87,44 +234,47 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
   const liveUrl = getSafeExternalUrl(project.liveUrl);
   const githubUrl = getSafeExternalUrl(project.githubUrl);
 
+  const title = project.title ?? "Untitled Project";
+
   const category = project.category
     ? formatCategory(project.category)
     : "Selected Work";
 
+  const slug = project.slug?.current;
+
   return (
     <article
-      id={project.slug?.current ? `project-${project.slug.current}` : undefined}
-      style={{ zIndex: index + 1 }}
+      id={slug ? `project-${slug}` : undefined}
       className="
-        group relative grid grid-cols-1 items-center gap-10
-        border-t border-border bg-background
-        px-5 py-12
-        sm:px-8 sm:py-16
+        group relative grid grid-cols-1 items-center
+        gap-10 border-t border-border
+        bg-background px-5 py-16
+        sm:px-8 sm:py-20
         lg:sticky lg:top-0 lg:min-h-screen
-        lg:grid-cols-[0.8fr_1.2fr]
-        lg:gap-16 lg:px-16 lg:py-20
+        lg:grid-cols-[0.85fr_1.15fr]
+        lg:gap-16 lg:px-16
         xl:px-20
       "
+      style={{ zIndex: index + 1 }}
     >
-      {/* Project information */}
-      <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-6">
-        {/* Project number and category */}
-        <div className="flex flex-wrap items-center gap-3">
+      {/* Left: Project information */}
+      <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-7">
+        <div className="flex items-center gap-3">
           <span className="font-mono text-sm text-[var(--projects-accent)]">
             {String(index + 1).padStart(2, "0")}
           </span>
 
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
+          <span className="h-px w-8 bg-border" />
 
           <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
             {category}
           </span>
         </div>
 
-        {/* Project title and description */}
-        <div className="space-y-4">
-          <h3 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {project.title}
+        <div className="space-y-5">
+          <h3 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            {title}
+            <span className="text-[var(--projects-accent)]">.</span>
           </h3>
 
           {project.tagline && (
@@ -134,25 +284,30 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
           )}
         </div>
 
-        {/* Technologies */}
-        <TechnologyList technologies={technologies} />
+        <div className="h-px w-full bg-border" />
 
-        {/* Project links */}
+        <div className="space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            Built with
+          </p>
+
+          <TechnologyList technologies={technologies} />
+        </div>
+
+        {/* Actions */}
         {(liveUrl || githubUrl) && (
-          <div className="flex flex-wrap items-center gap-5 pt-2">
+          <div className="flex flex-wrap items-center gap-6 pt-2">
             {liveUrl && (
               <a
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Visit ${project.title} live project (opens in a new tab)`}
+                aria-label={`Visit ${title} live project (opens in a new tab)`}
                 className="
                   inline-flex min-h-11 items-center gap-2
                   text-sm font-medium text-foreground
-                  transition-colors
-                  hover:text-[var(--projects-accent)]
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-4
+                  transition-colors hover:text-[var(--projects-accent)]
+                  focus-visible:outline-2 focus-visible:outline-offset-4
                   focus-visible:outline-[var(--projects-accent)]
                   motion-reduce:transition-none
                 "
@@ -167,14 +322,12 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.title} source code on GitHub (opens in a new tab)`}
+                aria-label={`View ${title} source code on GitHub`}
                 className="
                   inline-flex min-h-11 items-center gap-2
                   text-sm font-medium text-muted-foreground
-                  transition-colors
-                  hover:text-foreground
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-4
+                  transition-colors hover:text-foreground
+                  focus-visible:outline-2 focus-visible:outline-offset-4
                   focus-visible:outline-[var(--projects-accent)]
                   motion-reduce:transition-none
                 "
@@ -187,88 +340,16 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
         )}
       </div>
 
-      {/* Project visual */}
-      <div
-        className="
-          relative mx-auto flex aspect-[16/10]
-          w-full max-w-3xl items-center justify-center
-          overflow-hidden rounded-2xl
-          border border-border bg-card
-          p-6 sm:p-10 lg:p-12
-        "
-      >
-        {/* Decorative background */}
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none absolute inset-0
-            bg-[radial-gradient(ellipse_at_center,var(--projects-glow),transparent_70%)]
-          "
+      {/* Right: Project visual */}
+      <div className="mx-auto w-full max-w-3xl">
+        <ProjectVisual
+          project={project}
+          index={index}
+          total={total}
+          category={category}
+          technologies={technologies}
+          liveUrl={liveUrl}
         />
-
-        {/* Visual content */}
-        <div className="relative z-10 w-full space-y-6">
-          <div className="flex items-center justify-between border-b border-border pb-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Project Overview
-            </span>
-
-            <span className="font-mono text-xs text-[var(--projects-accent)]">
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(total).padStart(2, "0")}
-            </span>
-          </div>
-
-          <div className="space-y-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-[var(--projects-accent)]">
-              {category}
-            </p>
-
-            <h4 className="max-w-lg text-2xl font-semibold leading-tight tracking-tight text-card-foreground sm:text-4xl lg:text-5xl">
-              {project.title}
-            </h4>
-
-            {project.tagline && (
-              <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                {project.tagline}
-              </p>
-            )}
-          </div>
-
-          {/* Technology count */}
-          {technologies.length > 0 && (
-            <div className="flex items-center gap-2 border-t border-border pt-5">
-              <span className="size-2 rounded-full bg-[var(--projects-accent)]" />
-
-              <span className="font-mono text-xs text-muted-foreground">
-                Built with {technologies.length} technologies
-              </span>
-            </div>
-          )}
-
-          {/* Live project action */}
-          {liveUrl && (
-            <a
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live website (opens in a new tab)`}
-              className="
-                inline-flex min-h-11 items-center gap-2
-                text-sm font-medium text-card-foreground
-                transition-colors
-                hover:text-[var(--projects-accent)]
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-[var(--projects-accent)]
-                motion-reduce:transition-none
-              "
-            >
-              Explore Project
-              <ExternalLinkIcon />
-            </a>
-          )}
-        </div>
       </div>
     </article>
   );

@@ -54,22 +54,22 @@ export default function PortfolioFooter() {
             </p>
 
             <h2 className="max-w-xl text-4xl font-semibold tracking-tight md:text-6xl">
-              Let's create something{" "}
+              Let&apos;s create something{" "}
               <span className="text-muted-foreground">meaningful.</span>
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-5 md:items-end">
             <p className="max-w-sm text-sm leading-7 text-muted-foreground md:text-right">
-              I'm always open to discussing new projects, creative ideas, and
-              opportunities to be part of your vision.
+              I&apos;m always open to discussing new projects, creative ideas,
+              and opportunities to be part of your vision.
             </p>
 
             <Link
               href="mailto:hello@vijaynegi.dev"
               className="group inline-flex items-center gap-3 rounded-full border border-foreground bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-background hover:text-foreground"
             >
-              Let's talk
+              Let&apos;s talk
               <ArrowUpRight
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

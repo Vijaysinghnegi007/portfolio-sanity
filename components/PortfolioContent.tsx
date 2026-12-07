@@ -1,4 +1,4 @@
-import HeroSection from "./sections/HeroSection";
+import HeroSection from "./sections/hero/HeroSection";
 import AboutSection from "./sections/AboutSection";
 import SkillsSection from "./sections/SkillsSection";
 import ProjectsSection from "./sections/projects/ProjectsSection";

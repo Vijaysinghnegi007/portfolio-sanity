@@ -20,10 +20,6 @@ async function TestimonialsSection() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         {/* Section heading */}
         <div className="mb-10">
-          {/* <span className="mb-4 block font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-            // TESTIMONIALS
-          </span> */}
-
           <h2
             id="testimonials-heading"
             className="max-w-3xl text-4xl font-bold capitalize tracking-tight text-foreground sm:text-6xl"

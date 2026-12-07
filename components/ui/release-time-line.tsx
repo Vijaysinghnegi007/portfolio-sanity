@@ -19,6 +19,7 @@ import {
   Gamepad2,
   FolderKanban,
 } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -197,9 +198,7 @@ export default function TimeLine_01({
           {entries.map((entry, index) => {
             const isActive = index === activeIndex;
             const Icon =
-              typeof entry.icon === "string"
-                ? iconMap[entry.icon]
-                : entry.icon;
+              typeof entry.icon === "string" ? iconMap[entry.icon] : entry.icon;
 
             return (
               <div
@@ -211,15 +210,17 @@ export default function TimeLine_01({
                 {/* Sticky meta column */}
                 <div className="top-8 flex h-min w-64 shrink-0 items-center gap-4 md:sticky">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${
-                      isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-                    }`}>
+                    <div
+                      className={`p-2 rounded-lg ${
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      }`}
+                    >
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-medium">
-                        {entry.title}
-                      </span>
+                      <span className="text-sm font-medium">{entry.title}</span>
                       <span className="text-xs text-muted-foreground">
                         {entry.subtitle}
                       </span>
@@ -244,7 +245,9 @@ export default function TimeLine_01({
                   }
                 >
                   {entry.image && (
-                    <img
+                    <Image
+                      width={800}
+                      height={400}
                       src={entry.image}
                       alt={`${entry.title} visual`}
                       className="mb-4 w-full h-72 rounded-lg object-cover"
@@ -297,7 +300,9 @@ export default function TimeLine_01({
                                     className="flex items-start gap-2 text-sm text-muted-foreground"
                                   >
                                     <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary/60 flex-shrink-0" />
-                                    <span className="leading-relaxed">{item}</span>
+                                    <span className="leading-relaxed">
+                                      {item}
+                                    </span>
                                   </li>
                                 ))}
                               </ul>
@@ -312,7 +317,11 @@ export default function TimeLine_01({
                                 className="group hover:bg-primary hover:text-primary-foreground font-normal transition-all duration-200"
                                 asChild
                               >
-                                <a href={entry.button.url} target="_blank" rel="noreferrer">
+                                <a
+                                  href={entry.button.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
                                   {entry.button.text}
                                   <ArrowUpRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                                 </a>
