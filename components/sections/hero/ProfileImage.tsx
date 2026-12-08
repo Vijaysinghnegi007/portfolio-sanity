@@ -19,6 +19,7 @@ export function ProfileImage({
         alt={`${firstName} ${lastName}`}
         fill
         unoptimized
+        loading="eager"
         className="object-cover transition-transform duration-500 group-hover:scale-105"
         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 600px"
       />
