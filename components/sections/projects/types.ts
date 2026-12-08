@@ -14,4 +14,8 @@ export type Project = {
   technologies?: (Technology | null)[] | null;
   liveUrl?: string | null;
   githubUrl?: string | null;
+  coverImage?: {
+    url: string | null;
+    alt: string | null;
+  } | null;
 };

@@ -77,14 +77,20 @@ export const PROJECTS_QUERY = defineQuery(
     slug,
     tagline,
     category,
+
+    "coverImage": {
+      "url": coverImage.asset->url,
+      "alt": coalesce(coverImage.alt, title)
+    },
+
     technologies[]->{
       _id,
       title
     },
+
     liveUrl,
     githubUrl
-  }
-`,
+  }`,
 );
 
 export const EXPERIENCE_QUERY = defineQuery(

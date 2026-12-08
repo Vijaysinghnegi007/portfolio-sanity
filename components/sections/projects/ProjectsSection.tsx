@@ -1,7 +1,8 @@
 import { sanityFetch } from "@/sanity/lib/live";
 import { PROJECTS_QUERY } from "@/sanity/lib/queries";
 
-import ProjectCard from "./ProjectCard";
+import { ParallaxScrollFeatureSection } from "@/components/ui/parallax-scroll-feature-section";
+
 import type { Project } from "./types";
 
 async function ProjectsSection() {
@@ -15,9 +16,27 @@ async function ProjectsSection() {
     return null;
   }
 
+  const formattedProjects = projects.map((project) => ({
+    id: project._id,
+    title: project.title ?? "Untitled Project",
+    tagline: project.tagline ?? null,
+    category: project.category ?? null,
+
+    imageUrl: project.coverImage?.url ?? null,
+    imageAlt: project.coverImage?.alt ?? project.title ?? "Project preview",
+
+    technologies:
+      project.technologies
+        ?.filter((technology) => Boolean(technology?._id && technology?.title))
+        .map((technology) => technology!.title!) ?? [],
+
+    liveUrl: project.liveUrl ?? null,
+    githubUrl: project.githubUrl ?? null,
+  }));
+
   return (
     <section
-      id="works"
+      id="projects"
       aria-labelledby="projects-heading"
       className="relative bg-background text-foreground"
     >
@@ -45,17 +64,8 @@ async function ProjectsSection() {
         </div>
       </div>
 
-      {/* Featured projects */}
-      <div className="relative">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project._id}
-            project={project}
-            index={index}
-            total={projects.length}
-          />
-        ))}
-      </div>
+      {/* Sanity-powered parallax projects */}
+      <ParallaxScrollFeatureSection projects={formattedProjects} />
     </section>
   );
 }
