@@ -1,37 +1,72 @@
+import dynamic from "next/dynamic";
+
 import HeroSection from "./sections/hero/HeroSection";
-import AboutSection from "./sections/AboutSection";
-import SkillsSection from "./sections/SkillsSection";
-import ProjectsSection from "./sections/projects/ProjectsSection";
-import TestimonialsSection from "./sections/TestimonialsSection";
-import Footer from "./sections/Footer";
 import PortfolioNavigation from "./PortfolioNavigation";
+
+// Reusable loading placeholder
+function SectionSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="min-h-100 w-full animate-pulse bg-background"
+    />
+  );
+}
+
+// Lazy-loaded sections
+const AboutSection = dynamic(() => import("./sections/AboutSection"), {
+  loading: () => <SectionSkeleton />,
+});
+
+const SkillsSection = dynamic(() => import("./sections/SkillsSection"), {
+  loading: () => <SectionSkeleton />,
+});
+
+const ProjectsSection = dynamic(
+  () => import("./sections/projects/ProjectsSection"),
+  { loading: () => <SectionSkeleton /> },
+);
+
+const TestimonialsSection = dynamic(
+  () => import("./sections/TestimonialsSection"),
+  { loading: () => <SectionSkeleton /> },
+);
+
+const Footer = dynamic(() => import("./sections/Footer"), {
+  loading: () => <SectionSkeleton />,
+});
 
 function PortfolioContent() {
   return (
     <>
       <main id="top" className="relative z-10">
-        {/* hero section  */}
+        {/* Hero section */}
         <section className="relative z-10 bg-background">
           <HeroSection />
         </section>
-        {/* about me section  */}
-        <section id="about" className="relative z-20  bg-background">
+
+        {/* About section */}
+        <section id="about" className="relative z-20 bg-background">
           <AboutSection />
         </section>
-        {/* skills section  */}
-        <section id="skills" className="relative z-30  bg-background">
+
+        {/* Skills section */}
+        <section id="skills" className="relative z-30 bg-background">
           <SkillsSection />
         </section>
-        {/* projects sections  */}
-        <section id="projects" className="relative z-40  bg-background">
+
+        {/* Projects section */}
+        <section id="projects" className="relative z-40 bg-background">
           <ProjectsSection />
         </section>
-        {/* client review section  */}
-        <section id="testimonials" className="relative z-50  bg-background">
+
+        {/* Testimonials section */}
+        <section id="testimonials" className="relative z-50 bg-background">
           <TestimonialsSection />
         </section>
-        {/* contact section  */}
-        <section id="contact" className="">
+
+        {/* Contact section */}
+        <section id="contact">
           <Footer />
         </section>
       </main>
