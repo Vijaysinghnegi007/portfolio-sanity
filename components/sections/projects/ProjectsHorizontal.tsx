@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -21,7 +21,17 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const [distance, setDistance] = useState(0);
+  const [hasMounted, setHasMounted] = useState(false);
+
   const shouldReduceMotion = useReducedMotion();
+
+  // Server aur client ka initial render same rakhne ke liye.
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // Reduced-motion preference ko hydration ke baad apply karenge.
+  const isReducedMotion = hasMounted && shouldReduceMotion === true;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -30,10 +40,8 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
 
   const x = useTransform(scrollYProgress, (progress) => -progress * distance);
 
-  const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
   useLayoutEffect(() => {
-    if (shouldReduceMotion) return;
+    if (isReducedMotion) return;
 
     const viewport = viewportRef.current;
     const track = trackRef.current;
@@ -46,7 +54,11 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
         track.scrollWidth - viewport.clientWidth,
       );
 
-      setDistance(nextDistance);
+      setDistance((previousDistance) =>
+        Math.abs(previousDistance - nextDistance) > 1
+          ? nextDistance
+          : previousDistance,
+      );
     };
 
     measure();
@@ -57,12 +69,13 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
     observer.observe(track);
 
     return () => observer.disconnect();
-  }, [shouldReduceMotion, projects.length]);
+  }, [isReducedMotion, projects.length]);
 
-  // Keep the content in normal document flow for reduced-motion users.
-  if (shouldReduceMotion) {
+  // Reduced-motion users ke liye normal vertical document flow.
+  if (isReducedMotion) {
     return (
       <section
+        ref={sectionRef}
         id="projects"
         aria-labelledby="projects-heading"
         className="relative bg-background text-foreground"
@@ -142,19 +155,16 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
 
           {/* Project panels */}
           {projects.map((project, index) => (
-            <motion.div
+            <div
               key={project._id}
               className="h-full w-[92vw] shrink-0 lg:w-[min(94vw,1440px)]"
-              whileHover={{
-                scale: 1,
-              }}
             >
               <ProjectCard
                 project={project}
                 index={index}
                 total={projects.length}
               />
-            </motion.div>
+            </div>
           ))}
 
           {/* Outro panel */}
@@ -190,7 +200,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
         >
           <motion.div
             className="h-full origin-left bg-[var(--projects-accent)]"
-            style={{ scaleX: progress }}
+            style={{ scaleX: scrollYProgress }}
           />
         </div>
       </div>

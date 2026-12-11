@@ -1,8 +1,7 @@
 import dynamic from "next/dynamic";
 
-import HeroSection from "./sections/hero/HeroSection";
+// import HeroSection from "./sections/hero/HeroSection";
 import PortfolioNavigation from "./PortfolioNavigation";
-
 // Reusable loading placeholder
 function SectionSkeleton() {
   return (
@@ -14,6 +13,9 @@ function SectionSkeleton() {
 }
 
 // Lazy-loaded sections
+const HeroSection = dynamic(() => import("./sections/hero/HeroSection"), {
+  loading: () => <SectionSkeleton />,
+});
 const AboutSection = dynamic(() => import("./sections/AboutSection"), {
   loading: () => <SectionSkeleton />,
 });
@@ -21,6 +23,13 @@ const AboutSection = dynamic(() => import("./sections/AboutSection"), {
 const SkillsSection = dynamic(() => import("./sections/SkillsSection"), {
   loading: () => <SectionSkeleton />,
 });
+
+const ProcessSection = dynamic(
+  () => import("./sections/process/ProcessSection"),
+  {
+    loading: () => <SectionSkeleton />,
+  },
+);
 
 const ProjectsSection = dynamic(
   () => import("./sections/projects/ProjectsSection"),
@@ -31,6 +40,9 @@ const TestimonialsSection = dynamic(
   () => import("./sections/TestimonialsSection"),
   { loading: () => <SectionSkeleton /> },
 );
+const FAQSection = dynamic(() => import("./sections/FAQSection"), {
+  loading: () => <SectionSkeleton />,
+});
 
 const Footer = dynamic(() => import("./sections/Footer"), {
   loading: () => <SectionSkeleton />,
@@ -54,6 +66,10 @@ function PortfolioContent() {
         <section id="skills" className="relative z-30 bg-background">
           <SkillsSection />
         </section>
+        {/* Process section */}
+        <section id="process" className="relative z-30 bg-background">
+          <ProcessSection />
+        </section>
 
         {/* Projects section */}
         <section id="projects" className="relative z-40 bg-background">
@@ -63,6 +79,9 @@ function PortfolioContent() {
         {/* Testimonials section */}
         <section id="testimonials" className="relative z-50 bg-background">
           <TestimonialsSection />
+        </section>
+        <section id="faq" className="relative z-50 bg-background">
+          <FAQSection />
         </section>
 
         {/* Contact section */}
