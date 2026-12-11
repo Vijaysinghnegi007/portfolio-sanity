@@ -1,98 +1,69 @@
-import dynamic from "next/dynamic";
+import { Suspense, type ReactNode } from "react";
 
-// import HeroSection from "./sections/hero/HeroSection";
 import PortfolioNavigation from "./PortfolioNavigation";
-// Reusable loading placeholder
-function SectionSkeleton() {
+import PortfolioFooter from "./sections/Footer";
+import AboutSection from "./sections/AboutSection";
+import SkillsSection from "./sections/SkillsSection";
+import TestimonialsSection from "./sections/TestimonialsSection";
+import HeroSection from "./sections/hero/HeroSection";
+import ProjectsSection from "./sections/projects/ProjectsSection";
+import FAQSection from "./sections/faq/FAQSection";
+
+type LayerProps = {
+  id?: string;
+  z: string;
+  children: ReactNode;
+};
+
+// Stacking wrapper only. Each section component renders its own <section>,
+// so this is a div to avoid nested <section> elements.
+function Layer({ id, z, children }: LayerProps) {
   return (
-    <div
-      aria-hidden="true"
-      className="min-h-100 w-full animate-pulse bg-background"
-    />
+    <div id={id} className={`relative bg-background ${z}`}>
+      {children}
+    </div>
   );
 }
 
-// Lazy-loaded sections
-const HeroSection = dynamic(() => import("./sections/hero/HeroSection"), {
-  loading: () => <SectionSkeleton />,
-});
-const AboutSection = dynamic(() => import("./sections/AboutSection"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const SkillsSection = dynamic(() => import("./sections/SkillsSection"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const ProcessSection = dynamic(
-  () => import("./sections/process/ProcessSection"),
-  {
-    loading: () => <SectionSkeleton />,
-  },
-);
-
-const ProjectsSection = dynamic(
-  () => import("./sections/projects/ProjectsSection"),
-  { loading: () => <SectionSkeleton /> },
-);
-
-const TestimonialsSection = dynamic(
-  () => import("./sections/TestimonialsSection"),
-  { loading: () => <SectionSkeleton /> },
-);
-const FAQSection = dynamic(() => import("./sections/FAQSection"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const Footer = dynamic(() => import("./sections/Footer"), {
-  loading: () => <SectionSkeleton />,
-});
-
-function PortfolioContent() {
+export default function PortfolioContent() {
   return (
     <>
       <main id="top" className="relative z-10">
-        {/* Hero section */}
-        <section className="relative z-10 bg-background">
+        <Layer z="z-10">
           <HeroSection />
-        </section>
+        </Layer>
 
-        {/* About section */}
-        <section id="about" className="relative z-20 bg-background">
+        <Layer id="about" z="z-20">
           <AboutSection />
-        </section>
+        </Layer>
 
-        {/* Skills section */}
-        <section id="skills" className="relative z-30 bg-background">
+        <Layer id="skills" z="z-30">
           <SkillsSection />
-        </section>
-        {/* Process section */}
-        <section id="process" className="relative z-30 bg-background">
+        </Layer>
+
+        {/* <Layer id="process" z="z-30">
           <ProcessSection />
-        </section>
+        </Layer> */}
 
-        {/* Projects section */}
-        <section id="projects" className="relative z-40 bg-background">
+        <Layer id="projects" z="z-40">
           <ProjectsSection />
-        </section>
+        </Layer>
 
-        {/* Testimonials section */}
-        <section id="testimonials" className="relative z-50 bg-background">
-          <TestimonialsSection />
-        </section>
-        <section id="faq" className="relative z-50 bg-background">
+        <Layer id="testimonials" z="z-50">
+          {/* Only async section (Sanity). Streams in without blocking the rest. */}
+          <Suspense fallback={<div aria-hidden="true" className="min-h-96" />}>
+            <TestimonialsSection />
+          </Suspense>
+        </Layer>
+
+        <Layer id="faq" z="z-50">
           <FAQSection />
-        </section>
-
-        {/* Contact section */}
-        <section id="contact">
-          <Footer />
-        </section>
+        </Layer>
       </main>
 
+      {/* Footer carries id="contact" itself and lives outside <main> */}
+      <PortfolioFooter />
       <PortfolioNavigation />
     </>
   );
 }
-
-export default PortfolioContent;
