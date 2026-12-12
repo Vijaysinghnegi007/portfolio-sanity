@@ -1,11 +1,15 @@
 {
-  // ...
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true,
-      "persist": true,
-    },
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-project",
+  "main": "dist/_worker.js/index.js",
+  "upload_source_maps": true,
+  // Set this to today's date
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "dist",
   },
-  // ...
+  "observability": {
+    "enabled": true,
+  },
 }
