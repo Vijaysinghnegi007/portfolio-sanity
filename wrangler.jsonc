@@ -1,15 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "my-project",
-  "main": "dist/_worker.js/index.js",
-  "upload_source_maps": true,
-  // Set this to today's date
-  "compatibility_date": "2026-12-11",
+  "name": "portfolio-sanity",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
+    "directory": ".open-next/assets",
     "binding": "ASSETS",
-    "directory": "dist",
   },
   "observability": {
     "enabled": true,
+  },
+  "vars": {
+    "NEXT_PUBLIC_SANITY_DATASET": "production",
+    "NEXT_PUBLIC_SANITY_PROJECT_ID": "983vghz5",
   },
 }
