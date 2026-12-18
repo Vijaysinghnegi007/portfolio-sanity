@@ -11,6 +11,10 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".cloudflare/**",
+    ".vinext/**",
+    ".open-next/**",
+    "dist/**",
     "next-env.d.ts",
   ]),
 ]);

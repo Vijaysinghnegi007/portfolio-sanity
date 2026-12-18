@@ -8,6 +8,7 @@ import TestimonialsSection from "./sections/TestimonialsSection";
 import HeroSection from "./sections/hero/HeroSection";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import FAQSection from "./sections/faq/FAQSection";
+import { CertificationsSection } from "./sections/certifications/CertificationsSection";
 
 type LayerProps = {
   id?: string;
@@ -58,6 +59,10 @@ export default function PortfolioContent() {
 
         <Layer id="faq" z="z-50">
           <FAQSection />
+        </Layer>
+
+        <Layer id="certifications" z="z-50">
+          <CertificationsSection />
         </Layer>
       </main>
 

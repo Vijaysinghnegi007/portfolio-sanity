@@ -27,6 +27,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
 
   // Server aur client ka initial render same rakhne ke liye.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only hydration guard
     setHasMounted(true);
   }, []);
 
