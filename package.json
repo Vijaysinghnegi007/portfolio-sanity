@@ -6,13 +6,11 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
+    "deploy": "npm run build && npm run cf-deploy",
     "lint": "eslint",
     "typegen": "sanity schema extract && sanity typegen generate",
     "cf-typegen": "cf workers types",
-    "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "vite build",
-    "start:vinext": "vite preview",
-    "deploy:vinext": "vinext-cloudflare deploy"
+    "cf-deploy": "cf deploy --project-name portfolio --project-env production"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
