@@ -10,7 +10,7 @@
     "lint": "eslint",
     "typegen": "sanity schema extract && sanity typegen generate",
     "cf-typegen": "cf workers types",
-    "cf-deploy": "cf deploy --project-name portfolio --project-env production"
+    "cf-deploy": "cf deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
