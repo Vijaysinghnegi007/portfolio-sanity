@@ -101,6 +101,15 @@ export const structure: StructureResolver = (S) =>
 
       S.divider(),
 
+      // Contact Section (Singleton)
+      S.listItem()
+        .title("Contact Section")
+        .child(
+          S.document()
+            .schemaType("contactSection")
+            .documentId("singleton-contactSection"),
+        ),
+
       // Contact Form Submissions
       S.listItem()
         .title("Contact Form Submissions")

@@ -28,6 +28,8 @@ export default defineType({
       title: "Description",
       type: "text",
       rows: 4,
+      initialValue:
+        "Currently accepting selected client commissions, full-stack consultant inquiries, and visual design creative collaborations worldwide.",
     }),
 
     defineField({
@@ -48,6 +50,76 @@ export default defineType({
       title: "Form Heading",
       type: "string",
       initialValue: "Drop Vijay a line",
+    }),
+
+    defineField({
+      name: "formLabels",
+      title: "Form Labels",
+      type: "object",
+      fields: [
+        defineField({
+          name: "name",
+          title: "Full Name Label",
+          type: "string",
+          initialValue: "Your Full Name",
+        }),
+        defineField({
+          name: "email",
+          title: "Email Label",
+          type: "string",
+          initialValue: "Your Email Address",
+        }),
+        defineField({
+          name: "phone",
+          title: "Phone Label",
+          type: "string",
+          initialValue: "Contact Number",
+        }),
+        defineField({
+          name: "company",
+          title: "Company Label",
+          type: "string",
+          initialValue: "Company / Organization",
+        }),
+        defineField({
+          name: "service",
+          title: "Service Label",
+          type: "string",
+          initialValue: "Service of Interest",
+        }),
+      ],
+    }),
+
+    defineField({
+      name: "placeholders",
+      title: "Input Placeholders",
+      type: "object",
+      fields: [
+        defineField({
+          name: "name",
+          title: "Name Placeholder",
+          type: "string",
+          initialValue: "Jane Doe",
+        }),
+        defineField({
+          name: "email",
+          title: "Email Placeholder",
+          type: "string",
+          initialValue: "name@example.com",
+        }),
+        defineField({
+          name: "phone",
+          title: "Phone Placeholder",
+          type: "string",
+          initialValue: "+91 00000 00000",
+        }),
+        defineField({
+          name: "company",
+          title: "Company Placeholder",
+          type: "string",
+          initialValue: "Your Company",
+        }),
+      ],
     }),
 
     defineField({
@@ -85,11 +157,13 @@ export default defineType({
               name: "label",
               title: "Platform Name",
               type: "string",
+              validation: (Rule) => Rule.required(),
             }),
             defineField({
               name: "url",
               title: "URL",
               type: "url",
+              validation: (Rule) => Rule.required(),
             }),
           ],
           preview: {

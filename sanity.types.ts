@@ -114,19 +114,38 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
-export type Contact = {
+export type ContactSection = {
   _id: string;
-  _type: "contact";
+  _type: "contactSection";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
+  eyebrow?: string;
+  heading?: string;
+  description?: string;
   email?: string;
-  subject?: string;
-  message?: string;
-  submittedAt?: string;
-  status?: "new" | "archived";
-  notes?: string;
+  phone?: string;
+  formHeading?: string;
+  formLabels?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    company?: string;
+    service?: string;
+  };
+  placeholders?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    company?: string;
+  };
+  serviceOptions?: Array<string>;
+  submitLabel?: string;
+  socialLinks?: Array<{
+    label?: string;
+    url?: string;
+    _key: string;
+  }>;
 };
 
 export type SkillsReference = {
@@ -623,7 +642,7 @@ export type AllSanitySchemaTypes =
   | SiteSetting
   | SanityImageCrop
   | SanityImageHotspot
-  | Contact
+  | ContactSection
   | SkillsReference
   | Services
   | Slug
@@ -647,183 +666,98 @@ export type AllSanitySchemaTypes =
 
 // Source: sanity/lib/queries.ts
 // Variable: HERO_QUERY
-// Query: *[_id == "singleton-profile"][0]{  firstName,  lastName,  headline,  headlineStaticText,  headlineAnimatedWords,  headlineAnimationDuration,  shortBio,  email,  phone,  location,  availability,  socialLinks,  yearsOfExperience,  profileImage}
-export type HERO_QUERY_RESULT =
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      email: null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      yearsOfExperience: null;
-      profileImage: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      email: null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      yearsOfExperience: number | null;
-      profileImage: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      email: null;
-      phone: null;
-      location: string | null;
-      availability: null;
-      socialLinks: null;
-      yearsOfExperience: null;
-      profileImage: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      headline: null;
-      headlineStaticText: null;
-      headlineAnimatedWords: null;
-      headlineAnimationDuration: null;
-      shortBio: null;
-      email: string | null;
-      phone: null;
-      location: null;
-      availability: null;
-      socialLinks: null;
-      yearsOfExperience: null;
-      profileImage: null;
-    }
-  | {
-      firstName: string | null;
-      lastName: string | null;
-      headline: string | null;
-      headlineStaticText: string | null;
-      headlineAnimatedWords: Array<string> | null;
-      headlineAnimationDuration: number | null;
-      shortBio: string | null;
-      email: string | null;
-      phone: string | null;
-      location: string | null;
-      availability: "available" | "open" | "unavailable" | null;
-      socialLinks: {
-        github?: string;
-        linkedin?: string;
-        twitter?: string;
-        website?: string;
-        medium?: string;
-        devto?: string;
-        youtube?: string;
-        stackoverflow?: string;
-      } | null;
-      yearsOfExperience: number | null;
-      profileImage: {
-        asset?: SanityImageAssetReference;
-        media?: unknown;
-        hotspot?: SanityImageHotspot;
-        crop?: SanityImageCrop;
-        alt?: string;
-        _type: "image";
-      } | null;
-    }
-  | null;
+// Query: *[_id == "singleton-profile" && _type == "profile"][0]{  firstName,  lastName,  headline,  headlineStaticText,  headlineAnimatedWords,  headlineAnimationDuration,  shortBio,  email,  phone,  location,  availability,  socialLinks,  yearsOfExperience,  profileImage}
+export type HERO_QUERY_RESULT = {
+  firstName: string | null;
+  lastName: string | null;
+  headline: string | null;
+  headlineStaticText: string | null;
+  headlineAnimatedWords: Array<string> | null;
+  headlineAnimationDuration: number | null;
+  shortBio: string | null;
+  email: string | null;
+  phone: string | null;
+  location: string | null;
+  availability: "available" | "open" | "unavailable" | null;
+  socialLinks: {
+    github?: string;
+    linkedin?: string;
+    twitter?: string;
+    website?: string;
+    medium?: string;
+    devto?: string;
+    youtube?: string;
+    stackoverflow?: string;
+  } | null;
+  yearsOfExperience: number | null;
+  profileImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  } | null;
+} | null;
 
 // Source: sanity/lib/queries.ts
 // Variable: ABOUT_QUERY
-// Query: *[_id == "singleton-profile"][0]{  firstName,  lastName,  fullBio,  yearsOfExperience,  stats,  email,  phone,  location}
-export type ABOUT_QUERY_RESULT =
-  | {
-      firstName: null;
-      lastName: null;
-      fullBio: null;
-      yearsOfExperience: null;
-      stats: null;
-      email: null;
-      phone: null;
-      location: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      fullBio: null;
-      yearsOfExperience: number | null;
-      stats: null;
-      email: null;
-      phone: null;
-      location: null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      fullBio: null;
-      yearsOfExperience: null;
-      stats: null;
-      email: null;
-      phone: null;
-      location: string | null;
-    }
-  | {
-      firstName: null;
-      lastName: null;
-      fullBio: null;
-      yearsOfExperience: null;
-      stats: null;
-      email: string | null;
-      phone: null;
-      location: null;
-    }
-  | {
-      firstName: string | null;
-      lastName: string | null;
-      fullBio: Array<{
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?:
-          "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<{
-          href?: string;
-          _type: "link";
-          _key: string;
-        }>;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }> | null;
-      yearsOfExperience: number | null;
-      stats: Array<{
-        label?: string;
-        value?: string;
-        _key: string;
-      }> | null;
-      email: string | null;
-      phone: string | null;
-      location: string | null;
-    }
-  | null;
+// Query: *[_id == "singleton-profile" && _type == "profile"][0]{  firstName,  lastName,  fullBio,  yearsOfExperience,  stats,  email,  phone,  location}
+export type ABOUT_QUERY_RESULT = {
+  firstName: string | null;
+  lastName: string | null;
+  fullBio: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  yearsOfExperience: number | null;
+  stats: Array<{
+    label?: string;
+    value?: string;
+    _key: string;
+  }> | null;
+  email: string | null;
+  phone: string | null;
+  location: string | null;
+} | null;
+
+// Source: sanity/lib/queries.ts
+// Variable: TESTIMONIALS_QUERY
+// Query: *[_type == "testimonial"]  | order(order asc, date desc) {    _id,    name,    position,    company,    testimonial,    rating,    date,    linkedinUrl,    featured,    order,    "avatar": {      "url": avatar.asset->url,      "alt": coalesce(avatar.alt, name)    },    "companyLogo": {      "url": companyLogo.asset->url,      "alt": coalesce(companyLogo.alt, company)    }  }
+export type TESTIMONIALS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  position: string | null;
+  company: string | null;
+  testimonial: string | null;
+  rating: number | null;
+  date: string | null;
+  linkedinUrl: string | null;
+  featured: boolean | null;
+  order: number | null;
+  avatar: {
+    url: string | null;
+    alt: string | null;
+  };
+  companyLogo: {
+    url: string | null;
+    alt: string | null;
+  };
+}>;
 
 // Source: sanity/lib/queries.ts
 // Variable: SKILLS_QUERY
@@ -852,7 +786,7 @@ export type SKILLS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: PROJECTS_QUERY
-// Query: *[_type == "projects" && featured == true]    | order(order asc) {      _id,      title,      slug,      tagline,      category,      technologies[]-> {        _id,        title      },      liveUrl,      githubUrl,      featured,      order    }
+// Query: *[_type == "projects"] | order(order asc) {    _id,    title,    slug,    tagline,    category,    "coverImage": {      "url": coverImage.asset->url,      "alt": coalesce(coverImage.alt, title)    },    technologies[]->{      _id,      title    },    liveUrl,    githubUrl  }
 export type PROJECTS_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -871,15 +805,49 @@ export type PROJECTS_QUERY_RESULT = Array<{
     | "other"
     | "web-app"
     | null;
+  coverImage: {
+    url: string | null;
+    alt: string | null;
+  };
   technologies: Array<{
     _id: string;
     title: null;
   }> | null;
   liveUrl: string | null;
   githubUrl: string | null;
-  featured: true;
-  order: number | null;
 }>;
+
+// Source: sanity/lib/queries.ts
+// Variable: CONTACT_QUERY
+// Query: *[_type == "contactSection"][0] {    eyebrow,    heading,    description,    email,    phone,    formHeading,    formLabels {      name,      email,      phone,      company,      service    },    placeholders {      name,      email,      phone,      company    },    serviceOptions,    submitLabel,    socialLinks[] {      _key,      label,      url    }  }
+export type CONTACT_QUERY_RESULT = {
+  eyebrow: string | null;
+  heading: string | null;
+  description: string | null;
+  email: string | null;
+  phone: string | null;
+  formHeading: string | null;
+  formLabels: {
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    company: string | null;
+    service: string | null;
+  } | null;
+  placeholders: {
+    name: string | null;
+    email: string | null;
+    phone: string | null;
+    company: string | null;
+  } | null;
+  serviceOptions: Array<string> | null;
+  submitLabel: string | null;
+  socialLinks: Array<{
+    _key: string;
+    label: string | null;
+    url: string | null;
+  }> | null;
+} | null;
 
 // Source: sanity/lib/queries.ts
 // Variable: EXPERIENCE_QUERY
@@ -945,10 +913,12 @@ export type EXPERIENCE_QUERY_RESULT = Array<{
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}': HERO_QUERY_RESULT;
-    '*[_id == "singleton-profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
+    '*[_id == "singleton-profile" && _type == "profile"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}': HERO_QUERY_RESULT;
+    '*[_id == "singleton-profile" && _type == "profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
+    '\n  *[_type == "testimonial"]\n  | order(order asc, date desc) {\n    _id,\n    name,\n    position,\n    company,\n    testimonial,\n    rating,\n    date,\n    linkedinUrl,\n    featured,\n    order,\n\n    "avatar": {\n      "url": avatar.asset->url,\n      "alt": coalesce(avatar.alt, name)\n    },\n\n    "companyLogo": {\n      "url": companyLogo.asset->url,\n      "alt": coalesce(companyLogo.alt, company)\n    }\n  }\n': TESTIMONIALS_QUERY_RESULT;
     '*[_type == "skills"] | order(category asc, name asc){\n  _id,\n  name,\n  category,\n  proficiency,\n  percentage,\n  color\n}': SKILLS_QUERY_RESULT;
-    ' *[_type == "projects" && featured == true]\n    | order(order asc) {\n      _id,\n      title,\n      slug,\n      tagline,\n      category,\n      technologies[]-> {\n        _id,\n        title\n      },\n      liveUrl,\n      githubUrl,\n      featured,\n      order\n    }\n': PROJECTS_QUERY_RESULT;
+    '*[_type == "projects"] | order(order asc) {\n    _id,\n    title,\n    slug,\n    tagline,\n    category,\n\n    "coverImage": {\n      "url": coverImage.asset->url,\n      "alt": coalesce(coverImage.alt, title)\n    },\n\n    technologies[]->{\n      _id,\n      title\n    },\n\n    liveUrl,\n    githubUrl\n  }': PROJECTS_QUERY_RESULT;
+    '*[_type == "contactSection"][0] {\n    eyebrow,\n    heading,\n    description,\n    email,\n    phone,\n    formHeading,\n    formLabels {\n      name,\n      email,\n      phone,\n      company,\n      service\n    },\n    placeholders {\n      name,\n      email,\n      phone,\n      company\n    },\n    serviceOptions,\n    submitLabel,\n    socialLinks[] {\n      _key,\n      label,\n      url\n    }\n  }': CONTACT_QUERY_RESULT;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERY_RESULT;
   }
 }

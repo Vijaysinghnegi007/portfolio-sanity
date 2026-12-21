@@ -9,7 +9,7 @@ import HeroSection from "./sections/hero/HeroSection";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import FAQSection from "./sections/faq/FAQSection";
 import { CertificationsSection } from "./sections/certifications/CertificationsSection";
-import ContactSection from "./sections/ContactSection";
+import ContactSection from "./sections/contact/ContactSection";
 
 type LayerProps = {
   id?: string;
@@ -65,12 +65,11 @@ export default function PortfolioContent() {
         <Layer id="certifications" z="z-50">
           <CertificationsSection />
         </Layer>
-        <Layer id="contact" z="z-50">
+        <Layer id="contact" z="z-60">
           <ContactSection />
         </Layer>
       </main>
 
-      {/* Footer carries id="contact" itself and lives outside <main> */}
       <PortfolioFooter />
       <PortfolioNavigation />
     </>

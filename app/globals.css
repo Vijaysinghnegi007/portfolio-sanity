@@ -152,44 +152,6 @@
   }
 }
 
-@layer components {
-  .contact-field {
-    @apply flex min-w-0 flex-col gap-3;
-  }
-
-  .contact-field label {
-    @apply font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground;
-  }
-
-  .contact-field input,
-  .contact-field select,
-  .contact-field textarea {
-    @apply w-full rounded-none border-0 border-b border-border bg-transparent px-0 py-4 text-sm text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground;
-  }
-
-  .contact-field input:focus,
-  .contact-field select:focus,
-  .contact-field textarea:focus {
-    @apply border-primary;
-  }
-
-  .contact-field select {
-    @apply cursor-pointer;
-  }
-
-  .contact-field select option {
-    @apply bg-background text-foreground;
-  }
-
-  .contact-field textarea {
-    @apply resize-y;
-  }
-
-  .contact-submit {
-    @apply inline-flex min-h-14 items-center justify-center gap-5 bg-primary px-9 text-sm font-medium text-primary-foreground transition-all duration-300 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @keyframes footerRise {
     from {

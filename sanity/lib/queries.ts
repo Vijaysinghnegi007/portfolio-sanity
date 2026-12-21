@@ -2,7 +2,7 @@ import { defineQuery } from "next-sanity";
 
 // Singleton profile query
 export const HERO_QUERY = defineQuery(
-  `*[_id == "singleton-profile"][0]{
+  `*[_id == "singleton-profile" && _type == "profile"][0]{
   firstName,
   lastName,
   headline,
@@ -21,7 +21,7 @@ export const HERO_QUERY = defineQuery(
 );
 
 export const ABOUT_QUERY = defineQuery(
-  `*[_id == "singleton-profile"][0]{
+  `*[_id == "singleton-profile" && _type == "profile"][0]{
   firstName,
   lastName,
   fullBio,
@@ -33,7 +33,8 @@ export const ABOUT_QUERY = defineQuery(
 }`,
 );
 
-export const TESTIMONIALS_QUERY = `
+export const TESTIMONIALS_QUERY = defineQuery(
+  `
   *[_type == "testimonial"]
   | order(order asc, date desc) {
     _id,
@@ -57,7 +58,8 @@ export const TESTIMONIALS_QUERY = `
       "alt": coalesce(companyLogo.alt, company)
     }
   }
-`;
+`,
+);
 
 export const SKILLS_QUERY = defineQuery(
   `*[_type == "skills"] | order(category asc, name asc){
@@ -90,6 +92,37 @@ export const PROJECTS_QUERY = defineQuery(
 
     liveUrl,
     githubUrl
+  }`,
+);
+
+export const CONTACT_QUERY = defineQuery(
+  `*[_type == "contactSection"][0] {
+    eyebrow,
+    heading,
+    description,
+    email,
+    phone,
+    formHeading,
+    formLabels {
+      name,
+      email,
+      phone,
+      company,
+      service
+    },
+    placeholders {
+      name,
+      email,
+      phone,
+      company
+    },
+    serviceOptions,
+    submitLabel,
+    socialLinks[] {
+      _key,
+      label,
+      url
+    }
   }`,
 );
 

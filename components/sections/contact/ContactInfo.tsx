@@ -1,67 +1,79 @@
-import type { ContactSectionData } from "./types";
-
-interface ContactInfoProps {
-  contact: ContactSectionData;
-}
+import type { ContactInfoProps } from "./types";
 
 export default function ContactInfo({ contact }: ContactInfoProps) {
   return (
-    <div className="lg:sticky lg:top-24">
-      <div className="mb-5 flex items-center gap-3">
-        <span className="h-px w-8 bg-[#c9c9c9]" />
+    <div className="flex flex-col items-start">
+      {/* Eyebrow */}
+      <div className="mb-6 flex items-center gap-3">
+        <span className="h-px w-9 bg-border" />
 
-        <span className="text-[10px] font-medium uppercase tracking-[3px] text-[#555]">
+        <span className="text-[10px] font-medium uppercase tracking-[3px] text-muted-foreground">
           {contact.eyebrow}
         </span>
       </div>
 
-      <h2 className="max-w-[500px] font-serif text-[42px] font-normal italic leading-[1.15] tracking-[-2px] sm:text-[52px] lg:text-[58px]">
+      {/* Heading */}
+      <h2 className=" whitespace-pre-line  max-w-2xl text-[clamp(3rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
         {contact.heading}
       </h2>
 
-      <p className="mt-7 max-w-[400px] text-[14px] leading-[1.9] text-[#777]">
+      {/* Description */}
+      <p className="mt-8 max-w-112.5 text-sm leading-[1.9] text-muted-foreground sm:text-base">
         {contact.description}
       </p>
 
       {/* Email */}
       <a
         href={`mailto:${contact.email}`}
-        className="mt-8 inline-flex min-h-[54px] items-center gap-3 rounded-full border-2 border-[#9bb8d0] px-6 text-[11px] font-semibold tracking-wide transition-all duration-300 hover:bg-[#9bb8d0] hover:text-white"
+        className="group mt-9 inline-flex min-h-[58px] max-w-full items-center gap-3 rounded-full border border-primary/60 px-5 text-xs font-semibold tracking-wide text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:px-8"
       >
         <svg
-          width="17"
-          height="17"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
+          aria-hidden="true"
+          className="shrink-0"
         >
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m3 7 9 6 9-6" />
         </svg>
 
-        <span>{contact.email}</span>
+        <span className="break-all">{contact.email}</span>
       </a>
 
       {/* Phone */}
       {contact.phone && (
-        <p className="mt-4 text-sm text-[#777]">{contact.phone}</p>
+        <a
+          href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+          className="mt-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {contact.phone}
+        </a>
       )}
 
       {/* Social Links */}
-      <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3">
-        {contact.socialLinks?.map((social) => (
-          <a
-            key={social._key || social.label}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[11px] font-medium uppercase tracking-[1.5px] text-[#777] transition-colors hover:text-[#7298b8]"
-          >
-            {social.label} ↗
-          </a>
-        ))}
-      </div>
+      {contact.socialLinks && contact.socialLinks.length > 0 && (
+        <nav
+          aria-label="Social media links"
+          className="mt-12 flex flex-wrap gap-x-7 gap-y-4"
+        >
+          {contact.socialLinks.map((social) => (
+            <a
+              key={social._key || social.label}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] font-medium uppercase tracking-[1.5px] text-muted-foreground transition-colors duration-300 hover:text-foreground"
+            >
+              {social.label}
+              <span aria-hidden="true"> ↗</span>
+            </a>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
