@@ -17,6 +17,9 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: bindings.text(
+        "QR_Jhk2eVeapfQjr3L37LxxsIomXbX20WPLLuiabYo",
+      ),
     },
   }),
 });
