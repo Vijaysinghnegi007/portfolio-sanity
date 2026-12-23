@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-sanity-beta.vercel.app/"),
 
   verification: {
-    google: "AWjaGj3olSMXs840OTopcRx2B6_Wv58ZyOdot_a4BuE",
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
 
   title: {
