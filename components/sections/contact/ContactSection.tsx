@@ -9,7 +9,7 @@ const ContactForm = dynamic(() => import("./ContactForm"), {
   loading: () => (
     <div
       aria-hidden="true"
-      className="min-h-[430px] w-full animate-pulse rounded-3xl border border-border bg-card/50"
+      className="min-h-107.5 w-full animate-pulse rounded-3xl border border-border bg-card/50"
     />
   ),
 });
@@ -99,7 +99,7 @@ export default function ContactSection() {
   return (
     <section
       aria-label="Contact"
-      className="relative w-full overflow-hidden bg-background px-5 py-20 text-foreground sm:px-8 md:py-24 lg:px-12 lg:py-28"
+      className="relative w-full overflow-hidden px-5 py-20 text-foreground sm:px-8 md:py-24 lg:px-12 lg:py-28"
     >
       <Suspense
         fallback={

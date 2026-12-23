@@ -33,7 +33,7 @@ const focusRing =
 
 export default function PortfolioFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-background text-foreground">
+    <footer className="relative overflow-hidden border-t border-border text-foreground">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--foreground)_8%,transparent),transparent_65%)]"

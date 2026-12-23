@@ -86,7 +86,7 @@ async function SkillsSection() {
   return (
     <section
       id="skills"
-      className="flex flex-col items-center bg-background py-20"
+      className="flex flex-col items-center py-20"
     >
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12 lg:px-20 @container">
         {/* Section heading and introductory description */}

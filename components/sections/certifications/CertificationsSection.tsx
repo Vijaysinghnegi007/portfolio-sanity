@@ -15,8 +15,8 @@ export function CertificationsSection() {
             id="certifications-heading"
             className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
           >
-            Proof of growth.
-            <span className="block text-white/35">Recognition of work.</span>
+            Proof of growth
+            <span className="block">Recognition of work</span>
           </h2>
 
           <p className="mt-6 max-w-xl text-sm leading-7  sm:text-base">

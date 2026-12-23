@@ -21,7 +21,7 @@ type LayerProps = {
 // so this is a div to avoid nested <section> elements.
 function Layer({ id, z, children }: LayerProps) {
   return (
-    <div id={id} className={`relative bg-background ${z}`}>
+    <div id={id} className={`relative ${z}`}>
       {children}
     </div>
   );
@@ -30,7 +30,7 @@ function Layer({ id, z, children }: LayerProps) {
 export default function PortfolioContent() {
   return (
     <>
-      <main id="top" className="relative z-10">
+      <main id="top" className="relative z-10 inset-0">
         <Layer z="z-10">
           <HeroSection />
         </Layer>

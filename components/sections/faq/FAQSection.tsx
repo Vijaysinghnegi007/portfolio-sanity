@@ -35,7 +35,7 @@ const faqs: FAQItem[] = [
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="bg-background text-foreground">
+    <section id="faq" className="text-foreground">
       <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-10 lg:px-12 lg:py-24">
         {/* Section Heading */}
         <div>

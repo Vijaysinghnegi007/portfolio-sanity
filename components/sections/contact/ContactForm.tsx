@@ -230,7 +230,7 @@ export default function ContactForm({ contact }: ContactFormProps) {
         {/* Submit */}
         <button
           type="submit"
-          className="group flex h-[58px] w-full items-center justify-center gap-3 rounded-2xl border border-primary/70 bg-transparent px-5 text-[11px] font-semibold uppercase tracking-[1.5px] text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="group flex h-14.5 w-full items-center justify-center gap-3 rounded-2xl border border-primary/70 bg-transparent px-5 text-[11px] font-semibold uppercase tracking-[1.5px] text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {contact.submitLabel || "Submit Inquiry"}
 

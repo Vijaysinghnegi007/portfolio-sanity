@@ -15,7 +15,7 @@ async function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative isolate overflow-hidden bg-background text-foreground"
+      className="relative isolate overflow-hidden text-foreground"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         {/* Section heading */}

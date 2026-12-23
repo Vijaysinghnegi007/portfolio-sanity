@@ -1,4 +1,22 @@
 import PortfolioContent from "@/components/PortfolioContent";
+
 export default function Home() {
-  return <PortfolioContent />;
+  return (
+    <main className="relative min-h-screen w-full overflow-hidden">
+      {/* Radial Gradient Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(125% 125% at 50% 90%, #fff 20%, #475569 100%)",
+        }}
+      />
+
+      {/* Portfolio Content */}
+      <div className="relative z-10">
+        <PortfolioContent />
+      </div>
+    </main>
+  );
 }

@@ -79,10 +79,10 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
         ref={sectionRef}
         id="projects"
         aria-labelledby="projects-heading"
-        className="relative bg-background text-foreground"
+        className="relative text-foreground"
       >
         <div className="mx-auto max-w-screen-2xl px-5 pb-12 pt-24 sm:px-8 sm:pt-32 lg:px-16">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[var(--projects-accent)]">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-(--projects-accent)">
             Selected Work
           </p>
 
@@ -91,7 +91,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
             className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-7xl"
           >
             Featured Works
-            <span className="text-[var(--projects-accent)]">.</span>
+            <span className="text-(--projects-accent)">.</span>
           </h2>
         </div>
 
@@ -112,7 +112,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
       ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative bg-background text-foreground"
+      className="relative text-foreground"
       style={{
         height: `calc(100svh + ${distance}px)`,
       }}
@@ -125,7 +125,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
         >
           {/* Intro panel */}
           <div className="relative flex h-full w-[88vw] shrink-0 flex-col justify-center gap-7 px-6 sm:w-[70vw] sm:px-12 lg:w-[min(70vw,900px)] lg:px-16">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--projects-accent)]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-(--projects-accent)">
               03 — Selected Work
             </p>
 
@@ -135,7 +135,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
             >
               Featured
               <br />
-              <span className="text-[var(--projects-accent)]">Works.</span>
+              <span className="text-(--projects-accent)">Works.</span>
             </h2>
 
             <p className="max-w-sm text-sm leading-7 text-muted-foreground sm:text-base">
@@ -147,7 +147,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
               <span>Scroll to explore</span>
               <span
                 aria-hidden="true"
-                className="text-xl text-[var(--projects-accent)]"
+                className="text-xl text-(--projects-accent)"
               >
                 →
               </span>
@@ -174,7 +174,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
               href="https://github.com/Vijaysinghnegi007"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex w-full max-w-xl flex-col gap-6 rounded-3xl border border-border bg-card/40 p-8 transition-colors hover:border-[var(--projects-accent)] sm:p-12"
+              className="group flex w-full max-w-xl flex-col gap-6 rounded-3xl border border-border bg-card/40 p-8 transition-colors hover:border-(--projects-accent) sm:p-12"
             >
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 More on GitHub
@@ -183,7 +183,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
               <span className="text-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl">
                 Explore
                 <br />
-                <span className="text-[var(--projects-accent)]">More.</span>
+                <span className="text-(--projects-accent)">More.</span>
               </span>
 
               <span className="flex items-center gap-3 text-sm text-muted-foreground transition-colors group-hover:text-foreground">
@@ -200,7 +200,7 @@ function ProjectsHorizontal({ projects }: ProjectsHorizontalProps) {
           className="absolute bottom-7 left-5 right-5 z-20 h-px bg-border sm:left-8 sm:right-8 lg:left-16 lg:right-16"
         >
           <motion.div
-            className="h-full origin-left bg-[var(--projects-accent)]"
+            className="h-full origin-left bg-(--projects-accent)"
             style={{ scaleX: scrollYProgress }}
           />
         </div>

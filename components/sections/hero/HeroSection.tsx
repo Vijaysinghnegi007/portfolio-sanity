@@ -15,10 +15,8 @@ async function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-full flex items-center justify-center px-6 py-20 overflow-hidden"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-transparent px-6 py-20"
     >
-      {/* <BackgroundRippleEffect /> */}
-
       <div className="relative z-10 container mx-auto max-w-6xl">
         <div className="@container">
           <div className="grid grid-cols-1 @3xl:grid-cols-2 gap-8 @lg:gap-12 items-center">
