@@ -1,10 +1,11 @@
-import Link from "next/link";
 import { sanityFetch } from "@/sanity/lib/live";
 import { HERO_QUERY } from "@/sanity/lib/queries";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
+import { SlideSwapButton } from "@/components/ui/slide-swap-button";
+import { SocialIcon } from "@/components/ui/social-icons";
 import { urlFor } from "@/sanity/lib/image";
 import { ProfileImage } from "./ProfileImage";
-import { Mail, MapPin } from "lucide-react";
+import { Globe, Mail, MapPin } from "lucide-react";
 
 async function HeroSection() {
   const { data: profile } = await sanityFetch({ query: HERO_QUERY });
@@ -47,44 +48,44 @@ async function HeroSection() {
               {profile.socialLinks && (
                 <div className="flex flex-wrap gap-3 @md/hero:gap-4 pt-4">
                   {profile.socialLinks.github && (
-                    <Link
+                    <SlideSwapButton
                       href={profile.socialLinks.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors text-sm @md/hero:text-base"
+                      icon={<SocialIcon platform="github" />}
                     >
                       GitHub
-                    </Link>
+                    </SlideSwapButton>
                   )}
                   {profile.socialLinks.linkedin && (
-                    <Link
+                    <SlideSwapButton
                       href={profile.socialLinks.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors text-sm @md/hero:text-base"
+                      icon={<SocialIcon platform="linkedin" />}
                     >
                       LinkedIn
-                    </Link>
+                    </SlideSwapButton>
                   )}
                   {profile.socialLinks.twitter && (
-                    <Link
+                    <SlideSwapButton
                       href={profile.socialLinks.twitter}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors text-sm @md/hero:text-base"
+                      icon={<SocialIcon platform="x" />}
                     >
                       Twitter
-                    </Link>
+                    </SlideSwapButton>
                   )}
                   {profile.socialLinks.website && (
-                    <Link
+                    <SlideSwapButton
                       href={profile.socialLinks.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 @md/hero:px-6 @md/hero:py-3 rounded-lg border hover:bg-accent transition-colors text-sm @md/hero:text-base"
+                      icon={<Globe />}
                     >
                       Website
-                    </Link>
+                    </SlideSwapButton>
                   )}
                 </div>
               )}
