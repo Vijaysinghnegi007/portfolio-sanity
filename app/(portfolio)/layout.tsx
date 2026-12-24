@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { SanityLive } from "@/sanity/lib/live";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,10 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-sanity-beta.vercel.app/"),
+  metadataBase: new URL("https://portfolio.vijaysinghnegi672.workers.dev/"),
 
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    google: "_QR_Jhk2eVeapfQjr3L37LxxsIomXbX20WPLLuiabYo",
   },
 
   title: {
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     title: "Vijay Singh Negi | Frontend Developer",
     description:
       "Frontend Developer & Creative Web Designer specializing in modern web experiences.",
-    url: "https://portfolio-sanity-beta.vercel.app",
+    url: "https://portfolio.vijaysinghnegi672.workers.dev",
     siteName: "Vijay Singh Negi Portfolio",
     images: [
       {
@@ -84,7 +85,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <SanityLive />
       </body>
     </html>
