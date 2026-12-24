@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { SanityLive } from "@/sanity/lib/live";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+// import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -85,7 +85,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        {/* <SmoothScrollProvider>{children}</SmoothScrollProvider> */}
         <SanityLive />
       </body>
     </html>
