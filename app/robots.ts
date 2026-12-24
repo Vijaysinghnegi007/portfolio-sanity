@@ -40,6 +40,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
     ],
-    sitemap: "https://portfolio-sanity-beta.vercel.app/sitemap.xml",
+    sitemap: "https://portfolio.vijaysinghnegi672.workers.dev//sitemap.xml",
   };
 }
