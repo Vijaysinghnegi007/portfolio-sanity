@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     siteName: "Vijay Singh Negi Portfolio",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.webp",
         width: 1200,
         height: 630,
         alt: "Vijay Singh Negi - Frontend Developer & Creative Web Designer",
