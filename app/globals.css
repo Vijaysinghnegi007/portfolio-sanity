@@ -7,9 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-brand: var(--brand-blue);
+  --color-brand-strong: var(--brand-blue-strong);
+  --color-brand-soft: var(--brand-blue-soft);
+  --color-brand-foreground: #ffffff;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -64,6 +68,10 @@
 
 :root {
   --radius: 0.625rem;
+  /* Brand action color: matches the hero SlideSwapButton accent. */
+  --brand-blue: #289ad0;
+  --brand-blue-strong: #1379a8;
+  --brand-blue-soft: color-mix(in srgb, var(--brand-blue) 12%, transparent);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -79,9 +87,10 @@
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* High-contrast adaptive borders so lines stay visible over the page gradient. */
+  --border: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 34%, transparent);
+  --ring: var(--brand-blue);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -93,10 +102,10 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-border: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --sidebar-ring: var(--brand-blue);
   /* Projects section */
-  --projects-accent: var(--accent);
+  --projects-accent: var(--brand-blue);
   --projects-glow: color-mix(in srgb, var(--projects-accent) 22%, transparent);
 }
 
@@ -116,9 +125,9 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 34%, transparent);
+  --ring: var(--brand-blue);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -130,11 +139,11 @@
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-border: color-mix(in oklab, var(--foreground) 28%, transparent);
+  --sidebar-ring: var(--brand-blue);
   /* Projects section */
-  --projects-accent: oklch(0.72 0.18 42);
-  --projects-glow: oklch(0.72 0.18 42 / 12%);
+  --projects-accent: var(--brand-blue);
+  --projects-glow: color-mix(in srgb, var(--projects-accent) 18%, transparent);
 }
 
 @layer base {
@@ -149,6 +158,122 @@
   }
   section {
     @apply border-b border-border;
+  }
+
+  /* Slim, brand-tinted scrollbar (WebKit / Blink). */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--brand-blue) 50%, transparent);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--brand-blue) 80%, transparent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Firefox fallback for the custom scrollbar. */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in oklab, var(--brand-blue) 55%, transparent)
+        transparent;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Lenis smooth scrolling (recommended base styles)
+--------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  overscroll-behavior-y: none;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* Native smooth scrolling when Lenis is not running (reduced motion, no JS). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Consistent blue text link used across content, footer and contact areas. */
+  .link-brand {
+    color: var(--brand-blue);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--brand-blue) 40%,
+      transparent
+    );
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color 200ms ease,
+      text-decoration-color 200ms ease;
+  }
+
+  .link-brand:hover {
+    color: var(--brand-blue-strong);
+    text-decoration-color: currentColor;
+  }
+
+  .link-brand:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Fine separators that need to read clearly against the background gradient. */
+  /* .contrast-rule {
+    background-color: color-mix(in oklab, var(--foreground) 45%, transparent);
+    mix-blend-mode: multiply;
+  } */
+
+  /* Keep blended rules visible if a dark theme is applied. */
+  .dark .eyebrow-line,
+  .dark .contrast-rule {
+    mix-blend-mode: screen;
   }
 }
 
