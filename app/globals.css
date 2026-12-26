@@ -237,6 +237,16 @@ html.lenis {
 }
 
 @layer components {
+  /* Shared typography for every section H2 across the portfolio. */
+  .heading-2 {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 1.5rem + 3.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--foreground);
+  }
+
   /* Consistent blue text link used across content, footer and contact areas. */
   .link-brand {
     color: var(--brand-blue);

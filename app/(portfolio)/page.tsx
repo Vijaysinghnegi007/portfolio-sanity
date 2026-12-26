@@ -2,7 +2,7 @@ import PortfolioContent from "@/components/PortfolioContent";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full overflow-hidden">
+    <main className="relative min-h-screen w-full overflow-x-clip">
       {/* Radial Gradient Background */}
       <div
         aria-hidden="true"
