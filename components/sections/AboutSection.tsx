@@ -14,7 +14,7 @@ async function AboutSection() {
     <section id="about" className="py-20 px-6">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">About Me</h2>
+          <h2 className="heading-2 mb-4">About Me</h2>
           <p className="text-xl text-muted-foreground">Get to know me better</p>
         </div>
 
@@ -30,7 +30,7 @@ async function AboutSection() {
                     </p>
                   ),
                   h2: ({ children }) => (
-                    <h2 className="text-3xl font-bold mt-8 mb-4">{children}</h2>
+                    <h2 className="heading-2 not-prose mt-8 mb-4">{children}</h2>
                   ),
                   h3: ({ children }) => (
                     <h3 className="text-2xl font-semibold mt-6 mb-3">
@@ -58,7 +58,7 @@ async function AboutSection() {
                         href={href}
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
-                        className="text-primary hover:underline"
+                        className="link-brand font-medium"
                       >
                         {children}
                       </Link>
