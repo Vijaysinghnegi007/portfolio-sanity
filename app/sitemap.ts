@@ -1,14 +1,11 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://portfolio.vijaysinghnegi672.workers.dev/";
+import { SITE_HOME_URL, SITE_LAST_MODIFIED } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
+      url: SITE_HOME_URL,
+      lastModified: SITE_LAST_MODIFIED,
     },
   ];
 }

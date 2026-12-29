@@ -1,5 +1,9 @@
 import PortfolioContent from "@/components/PortfolioContent";
 
+// Render the HTML per request so a freshly deployed page never points at
+// stale hashed client chunks from an earlier build or cached HTML response.
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <main className="relative min-h-screen w-full overflow-x-clip">

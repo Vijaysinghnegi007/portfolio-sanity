@@ -1,8 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
-import { SanityLive } from "@/sanity/lib/live";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import {
+  SITE_DESCRIPTION,
+  SITE_HOME_URL,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_ROLE,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
+import { getStructuredData } from "@/lib/structured-data";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,42 +22,40 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio.vijaysinghnegi672.workers.dev/"),
+  metadataBase: new URL(SITE_URL),
 
   verification: {
     google: "_QR_Jhk2eVeapfQjr3L37LxxsIomXbX20WPLLuiabYo",
   },
 
   title: {
-    default: "Vijay Singh Negi | Frontend Developer & Web Designer",
-    template: "%s | Vijay Singh Negi",
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
 
-  description:
-    "Vijay Singh Negi is a Frontend Developer & Creative Web Designer specializing in Next.js, React, TypeScript, and modern responsive web experiences.",
+  description: SITE_DESCRIPTION,
 
-  applicationName: "Vijay Singh Negi",
+  applicationName: SITE_NAME,
 
   alternates: {
-    canonical: "/",
+    canonical: SITE_HOME_URL,
   },
 
   openGraph: {
-    title: "Vijay Singh Negi | Frontend Developer",
-    description:
-      "Frontend Developer & Creative Web Designer specializing in modern web experiences.",
-    url: "https://portfolio.vijaysinghnegi672.workers.dev",
-    siteName: "Vijay Singh Negi Portfolio",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_HOME_URL,
+    siteName: `${SITE_NAME} Portfolio`,
     images: [
       {
-        url: "/og-image.webp",
+        url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Vijay Singh Negi - Frontend Developer & Creative Web Designer",
+        alt: `${SITE_NAME} - ${SITE_ROLE}`,
       },
     ],
     locale: "en_IN",
@@ -57,9 +64,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Vijay Singh Negi | Frontend Developer",
-    description: "Frontend Developer & Creative Web Designer.",
-    images: ["/og-image.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE],
   },
 
   robots: {
@@ -74,6 +81,11 @@ export const viewport: Viewport = {
   themeColor: "#080808",
 };
 
+const structuredDataJson = JSON.stringify(getStructuredData()).replace(
+  /</g,
+  "\\u003c",
+);
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -85,8 +97,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: structuredDataJson }}
+        />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        <SanityLive />
       </body>
     </html>
   );
