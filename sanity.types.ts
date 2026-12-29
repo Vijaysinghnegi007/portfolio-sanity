@@ -132,12 +132,14 @@ export type ContactSection = {
     phone?: string;
     company?: string;
     service?: string;
+    message?: string;
   };
   placeholders?: {
     name?: string;
     email?: string;
     phone?: string;
     company?: string;
+    message?: string;
   };
   serviceOptions?: Array<string>;
   submitLabel?: string;
@@ -737,7 +739,7 @@ export type ABOUT_QUERY_RESULT = {
 
 // Source: sanity/lib/queries.ts
 // Variable: TESTIMONIALS_QUERY
-// Query: *[_type == "testimonial"]  | order(order asc, date desc) {    _id,    name,    position,    company,    testimonial,    rating,    date,    linkedinUrl,    featured,    order,    "avatar": {      "url": avatar.asset->url,      "alt": coalesce(avatar.alt, name)    },    "companyLogo": {      "url": companyLogo.asset->url,      "alt": coalesce(companyLogo.alt, company)    }  }
+// Query: *[_type == "testimonial" && !(company match "Demo*")]  | order(order asc, date desc) {    _id,    name,    position,    company,    testimonial,    rating,    date,    linkedinUrl,    featured,    order,    "avatar": {      "url": avatar.asset->url,      "alt": coalesce(avatar.alt, name)    },    "companyLogo": {      "url": companyLogo.asset->url,      "alt": coalesce(companyLogo.alt, company)    }  }
 export type TESTIMONIALS_QUERY_RESULT = Array<{
   _id: string;
   name: string | null;
@@ -819,7 +821,7 @@ export type PROJECTS_QUERY_RESULT = Array<{
 
 // Source: sanity/lib/queries.ts
 // Variable: CONTACT_QUERY
-// Query: *[_type == "contactSection"][0] {    eyebrow,    heading,    description,    email,    phone,    formHeading,    formLabels {      name,      email,      phone,      company,      service    },    placeholders {      name,      email,      phone,      company    },    serviceOptions,    submitLabel,    socialLinks[] {      _key,      label,      url    }  }
+// Query: *[_type == "contactSection"][0] {    eyebrow,    heading,    description,    email,    phone,    formHeading,    formLabels {      name,      email,      phone,      company,      service,      message    },    placeholders {      name,      email,      phone,      company,      message    },    serviceOptions,    submitLabel,    socialLinks[] {      _key,      label,      url    }  }
 export type CONTACT_QUERY_RESULT = {
   eyebrow: string | null;
   heading: string | null;
@@ -833,12 +835,14 @@ export type CONTACT_QUERY_RESULT = {
     phone: string | null;
     company: string | null;
     service: string | null;
+    message: string | null;
   } | null;
   placeholders: {
     name: string | null;
     email: string | null;
     phone: string | null;
     company: string | null;
+    message: string | null;
   } | null;
   serviceOptions: Array<string> | null;
   submitLabel: string | null;
@@ -915,10 +919,10 @@ declare module "@sanity/client" {
   interface SanityQueries {
     '*[_id == "singleton-profile" && _type == "profile"][0]{\n  firstName,\n  lastName,\n  headline,\n  headlineStaticText,\n  headlineAnimatedWords,\n  headlineAnimationDuration,\n  shortBio,\n  email,\n  phone,\n  location,\n  availability,\n  socialLinks,\n  yearsOfExperience,\n  profileImage\n}': HERO_QUERY_RESULT;
     '*[_id == "singleton-profile" && _type == "profile"][0]{\n  firstName,\n  lastName,\n  fullBio,\n  yearsOfExperience,\n  stats,\n  email,\n  phone,\n  location\n}': ABOUT_QUERY_RESULT;
-    '\n  *[_type == "testimonial"]\n  | order(order asc, date desc) {\n    _id,\n    name,\n    position,\n    company,\n    testimonial,\n    rating,\n    date,\n    linkedinUrl,\n    featured,\n    order,\n\n    "avatar": {\n      "url": avatar.asset->url,\n      "alt": coalesce(avatar.alt, name)\n    },\n\n    "companyLogo": {\n      "url": companyLogo.asset->url,\n      "alt": coalesce(companyLogo.alt, company)\n    }\n  }\n': TESTIMONIALS_QUERY_RESULT;
+    '\n  *[_type == "testimonial" && !(company match "Demo*")]\n  | order(order asc, date desc) {\n    _id,\n    name,\n    position,\n    company,\n    testimonial,\n    rating,\n    date,\n    linkedinUrl,\n    featured,\n    order,\n\n    "avatar": {\n      "url": avatar.asset->url,\n      "alt": coalesce(avatar.alt, name)\n    },\n\n    "companyLogo": {\n      "url": companyLogo.asset->url,\n      "alt": coalesce(companyLogo.alt, company)\n    }\n  }\n': TESTIMONIALS_QUERY_RESULT;
     '*[_type == "skills"] | order(category asc, name asc){\n  _id,\n  name,\n  category,\n  proficiency,\n  percentage,\n  color\n}': SKILLS_QUERY_RESULT;
     '*[_type == "projects"] | order(order asc) {\n    _id,\n    title,\n    slug,\n    tagline,\n    category,\n\n    "coverImage": {\n      "url": coverImage.asset->url,\n      "alt": coalesce(coverImage.alt, title)\n    },\n\n    technologies[]->{\n      _id,\n      title\n    },\n\n    liveUrl,\n    githubUrl\n  }': PROJECTS_QUERY_RESULT;
-    '*[_type == "contactSection"][0] {\n    eyebrow,\n    heading,\n    description,\n    email,\n    phone,\n    formHeading,\n    formLabels {\n      name,\n      email,\n      phone,\n      company,\n      service\n    },\n    placeholders {\n      name,\n      email,\n      phone,\n      company\n    },\n    serviceOptions,\n    submitLabel,\n    socialLinks[] {\n      _key,\n      label,\n      url\n    }\n  }': CONTACT_QUERY_RESULT;
+    '*[_type == "contactSection"][0] {\n    eyebrow,\n    heading,\n    description,\n    email,\n    phone,\n    formHeading,\n    formLabels {\n      name,\n      email,\n      phone,\n      company,\n      service,\n      message\n    },\n    placeholders {\n      name,\n      email,\n      phone,\n      company,\n      message\n    },\n    serviceOptions,\n    submitLabel,\n    socialLinks[] {\n      _key,\n      label,\n      url\n    }\n  }': CONTACT_QUERY_RESULT;
     '*[_type == "experience"] | order(startDate desc){\n  company,\n  position,\n  employmentType,\n  location,\n  startDate,\n  endDate,\n  current,\n  description,\n  responsibilities,\n  achievements,\n  technologies[]->{name, category},\n  companyLogo,\n  companyWebsite\n}': EXPERIENCE_QUERY_RESULT;
   }
 }

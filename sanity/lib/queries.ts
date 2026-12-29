@@ -35,7 +35,7 @@ export const ABOUT_QUERY = defineQuery(
 
 export const TESTIMONIALS_QUERY = defineQuery(
   `
-  *[_type == "testimonial"]
+  *[_type == "testimonial" && !(company match "Demo*")]
   | order(order asc, date desc) {
     _id,
     name,
@@ -108,13 +108,15 @@ export const CONTACT_QUERY = defineQuery(
       email,
       phone,
       company,
-      service
+      service,
+      message
     },
     placeholders {
       name,
       email,
       phone,
-      company
+      company,
+      message
     },
     serviceOptions,
     submitLabel,

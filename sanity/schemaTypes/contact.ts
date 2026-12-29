@@ -87,6 +87,12 @@ export default defineType({
           type: "string",
           initialValue: "Service of Interest",
         }),
+        defineField({
+          name: "message",
+          title: "Project Details Label",
+          type: "string",
+          initialValue: "Project Details",
+        }),
       ],
     }),
 
@@ -118,6 +124,13 @@ export default defineType({
           title: "Company Placeholder",
           type: "string",
           initialValue: "Your Company",
+        }),
+        defineField({
+          name: "message",
+          title: "Project Details Placeholder",
+          type: "string",
+          initialValue:
+            "Tell me about your project, goals, pages or features, and your preferred timeline.",
         }),
       ],
     }),
