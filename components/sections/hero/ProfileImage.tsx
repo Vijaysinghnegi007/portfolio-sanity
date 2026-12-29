@@ -2,26 +2,22 @@ import Image from "next/image";
 
 interface ProfileImageProps {
   imageUrl: string;
-  firstName: string;
-  lastName: string;
+  name: string;
 }
 
-export function ProfileImage({
-  imageUrl,
-  firstName,
-  lastName,
-}: ProfileImageProps) {
-  // console.log("ProfileImage props:", { imageUrl, firstName, lastName });
+export function ProfileImage({ imageUrl, name }: ProfileImageProps) {
   return (
     <div className="group relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl border-4 border-primary/20 sm:max-w-sm md:max-w-md lg:max-w-lg ">
       <Image
         src={imageUrl}
-        alt={`${firstName} ${lastName}`}
+        alt={name}
         fill
         unoptimized
         loading="eager"
+        fetchPriority="high"
+        decoding="async"
         className="object-cover transition-transform duration-500 group-hover:scale-105"
-        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 600px"
+        sizes="(max-width: 639px) 320px, (max-width: 767px) 384px, (max-width: 1023px) 448px, 512px"
       />
 
       {/* Online Badge */}

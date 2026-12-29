@@ -6,14 +6,18 @@ import { SocialIcon } from "@/components/ui/social-icons";
 import { urlFor } from "@/sanity/lib/image";
 import { ProfileImage } from "./ProfileImage";
 import { Globe, Mail, MapPin } from "lucide-react";
+import {
+  SITE_FULL_NAME,
+  SITE_HERO_IDENTITY,
+  SITE_LOCATION,
+  SITE_ROLE,
+} from "@/lib/site";
 
 const FALLBACK_PROFILE = {
   firstName: "Vijay",
   lastName: "Negi",
-  headline: "Frontend Developer & Creative Web Designer",
-  shortBio:
-    "I build responsive websites and modern digital experiences using React, Next.js, TypeScript, and Tailwind CSS.",
-  location: "Dehradun, Uttarakhand, India",
+  headline: SITE_ROLE,
+  location: SITE_LOCATION,
 };
 
 async function getHeroProfile() {
@@ -30,7 +34,12 @@ function getProfileImageUrl(image: Parameters<typeof urlFor>[0]) {
   try {
     if (!image) return undefined;
 
-    return urlFor(image).width(600).height(600).url();
+    return urlFor(image)
+      .width(560)
+      .height(560)
+      .auto("format")
+      .quality(78)
+      .url();
   } catch (error) {
     console.error("Hero profile image URL generation failed:", error);
     return undefined;
@@ -43,13 +52,16 @@ async function HeroSection() {
   const firstName = profile?.firstName || FALLBACK_PROFILE.firstName;
   const lastName = profile?.lastName || FALLBACK_PROFILE.lastName;
   const headline = profile?.headline || FALLBACK_PROFILE.headline;
-  const shortBio = profile?.shortBio || FALLBACK_PROFILE.shortBio;
   const location = profile?.location || FALLBACK_PROFILE.location;
 
   const animatedWords = profile?.headlineAnimatedWords;
 
   const profileImageUrl = profile?.profileImage
     ? getProfileImageUrl(profile.profileImage)
+    : undefined;
+
+  const linkedinUrl = profile?.socialLinks?.linkedin
+    ? `${profile.socialLinks.linkedin.replace(/\/+$/, "")}/`
     : undefined;
 
   const socialLinks = [
@@ -60,7 +72,7 @@ async function HeroSection() {
     },
     {
       label: "LinkedIn",
-      href: profile?.socialLinks?.linkedin,
+      href: linkedinUrl,
       icon: <SocialIcon platform="linkedin" />,
     },
     {
@@ -91,7 +103,7 @@ async function HeroSection() {
                 id="hero-heading"
                 className="text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.05] font-bold tracking-tight"
               >
-                {firstName} <span className="text-primary">{lastName}</span>
+                Vijay Singh <span className="text-primary">Negi</span>
               </h1>
 
               {/* Professional Headline */}
@@ -108,33 +120,16 @@ async function HeroSection() {
                 </p>
               )}
 
-              {/* Introduction */}
+              {/* Self-contained identity summary */}
               <p className="max-w-[65ch] text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-muted-foreground">
-                {shortBio}
+                {SITE_HERO_IDENTITY}
               </p>
 
-              {/* Social Links */}
-              {socialLinks.some((item) => item.href) && (
-                <nav
-                  aria-label="Professional social profiles"
-                  className="flex flex-wrap gap-[clamp(0.625rem,1.5vw,1rem)] pt-2"
-                >
-                  {socialLinks.map(
-                    ({ label, href, icon }) =>
-                      href && (
-                        <SlideSwapButton
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          icon={icon}
-                        >
-                          {label}
-                        </SlideSwapButton>
-                      ),
-                  )}
-                </nav>
-              )}
+              {/* Primary calls to action */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <SlideSwapButton href="#projects">View my work</SlideSwapButton>
+                <SlideSwapButton href="#contact">Contact me</SlideSwapButton>
+              </div>
 
               {/* Contact Information */}
               {(profile?.email || location) && (
@@ -162,11 +157,7 @@ async function HeroSection() {
 
             {/* Profile Image */}
             {profileImageUrl && (
-              <ProfileImage
-                imageUrl={profileImageUrl}
-                firstName={firstName}
-                lastName={lastName}
-              />
+              <ProfileImage imageUrl={profileImageUrl} name={SITE_FULL_NAME} />
             )}
           </div>
         </div>
