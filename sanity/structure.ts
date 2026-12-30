@@ -110,33 +110,6 @@ export const structure: StructureResolver = (S) =>
             .documentId("singleton-contactSection"),
         ),
 
-      // Contact Form Submissions
-      S.listItem()
-        .title("Contact Form Submissions")
-        .child(
-          S.list()
-            .title("Contact Form Submissions")
-            .items([
-              S.listItem()
-                .title("New Submissions")
-                .child(
-                  S.documentTypeList("contact")
-                    .title("New Submissions")
-                    .apiVersion("v2026-08-03")
-                    .filter('_type == "contact" && status == "new"'),
-                ),
-
-              S.listItem()
-                .title("Archived")
-                .child(
-                  S.documentTypeList("contact")
-                    .title("Archived Submissions")
-                    .apiVersion("v2026-08-03")
-                    .filter('_type == "contact" && status == "archived"'),
-                ),
-            ]),
-        ),
-
       S.divider(),
 
       // Navigation
