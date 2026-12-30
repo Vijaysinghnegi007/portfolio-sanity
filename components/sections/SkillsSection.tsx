@@ -84,10 +84,7 @@ async function SkillsSection() {
   // Render the Skills section with its heading, description,
   // and interactive accordion containing all skill categories.
   return (
-    <section
-      id="skills"
-      className="flex flex-col items-center py-20"
-    >
+    <section className="flex flex-col items-center py-20">
       <div className="mx-auto w-full max-w-7xl px-6 md:px-12 lg:px-20 @container">
         {/* Section heading and introductory description */}
         <div className="mb-16 grid grid-cols-1 items-start gap-8 md:mb-24 md:grid-cols-12 md:gap-12">
@@ -97,8 +94,8 @@ async function SkillsSection() {
               {"// TECHNICAL SKILLS & TOOLKIT"}
             </span> */}
 
-            <h2 className="font-sans text-4xl leading-[1.1] font-bold tracking-tight uppercase select-none md:text-5xl">
-              <span className="text-primary">SKILLS &amp; TOOLS</span>
+            <h2 className="heading-2 uppercase select-none">
+              <span className="text-primary">SKILLS &amp; TOOLS</span>{" "}
               <span className="text-foreground">
                 TO BUILD, DESIGN, AND SHIP GREAT PRODUCTS
               </span>

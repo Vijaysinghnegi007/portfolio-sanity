@@ -8,10 +8,8 @@ async function AboutSection() {
   if (!aboutData) {
     return null;
   }
-
-  // console.log("AboutSection aboutData:", aboutData);
   return (
-    <section id="about" className="py-20 px-6">
+    <section className="py-20 px-6">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="heading-2 mb-4">About Me</h2>
@@ -30,7 +28,9 @@ async function AboutSection() {
                     </p>
                   ),
                   h2: ({ children }) => (
-                    <h2 className="heading-2 not-prose mt-8 mb-4">{children}</h2>
+                    <h2 className="heading-2 not-prose mt-8 mb-4">
+                      {children}
+                    </h2>
                   ),
                   h3: ({ children }) => (
                     <h3 className="text-2xl font-semibold mt-6 mb-3">
@@ -84,17 +84,17 @@ async function AboutSection() {
 
         {/* Stats from CMS */}
         {aboutData.stats && aboutData.stats.length > 0 && (
-          <div className="@container mt-12 pt-12 border-t">
-            <div className="grid grid-cols-2 @lg:grid-cols-4 gap-6">
+          <div className=" mt-12 pt-12 border-t">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
               {aboutData.stats.map((stat, idx) => (
                 <div
                   key={`${stat.label}-${idx}`}
-                  className="@container/stat text-center"
+                  className="container/stat text-center"
                 >
-                  <div className="text-3xl @md/stat:text-4xl font-bold text-primary mb-2">
+                  <div className="text-3xl lg:text-4xl font-bold text-primary mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-xs @md/stat:text-sm text-muted-foreground">
+                  <div className="text-xs lg:text-sm text-muted-foreground">
                     {stat.label}
                   </div>
                 </div>

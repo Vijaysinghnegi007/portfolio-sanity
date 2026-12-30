@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { SocialIcon, type SocialPlatform } from "@/components/ui/social-icons";
-
-const EMAIL = "hello@vijaynegi.dev";
 
 const footerLinks = [
   { label: "Home", href: "/#top" },
@@ -29,7 +27,7 @@ const socialLinks: { platform: SocialPlatform; href: string; label: string }[] =
   ];
 
 const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground";
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
 
 export default function PortfolioFooter() {
   return (
@@ -45,9 +43,9 @@ export default function PortfolioFooter() {
           <div>
             <Link
               href="/"
-              className={`inline-block text-xl font-semibold tracking-tight ${focusRing}`}
+              className={`inline-block text-xl font-semibold tracking-tight transition-colors hover:text-brand ${focusRing}`}
             >
-              Vijay<span className="text-muted-foreground">.</span>
+              Vijay<span className="text-brand">.</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">
               Web Designer &amp; Frontend Developer focused on building
@@ -67,7 +65,7 @@ export default function PortfolioFooter() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className={`text-sm text-muted-foreground transition-colors hover:text-foreground ${focusRing}`}
+                    className={`link-brand text-sm font-medium ${focusRing}`}
                   >
                     {label}
                   </Link>
@@ -89,7 +87,7 @@ export default function PortfolioFooter() {
                     rel="noopener noreferrer"
                     aria-label={`${label} (opens in a new tab)`}
                     title={label}
-                    className={`flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background ${focusRing}`}
+                    className={`flex size-11 items-center justify-center rounded-full border border-brand/50 text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-brand-foreground ${focusRing}`}
                   >
                     <SocialIcon platform={platform} />
                   </a>
@@ -109,7 +107,7 @@ export default function PortfolioFooter() {
           </p>
           <a
             href="#top"
-            className={`inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground ${focusRing}`}
+            className={`link-brand inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[1.5px] ${focusRing}`}
           >
             Back to top
             <ArrowUp aria-hidden="true" size={14} />
