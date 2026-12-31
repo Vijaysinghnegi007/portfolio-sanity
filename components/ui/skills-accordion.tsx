@@ -24,14 +24,11 @@ interface SkillsAccordionProps {
 }
 
 export function SkillsAccordion({ categories }: SkillsAccordionProps) {
-  // Stores the currently opened category.
-  // Only one category can be open at a time.
-  // only f
+  // Only one category is open at a time; the first starts open.
   const [openCategory, setOpenCategory] = useState<string | null>(
     categories.length > 0 ? categories[0].id : null,
   );
 
-  // Opens a category or closes it if already open.
   const toggleCategory = (id: string) => {
     setOpenCategory((current) => (current === id ? null : id));
   };
@@ -41,55 +38,69 @@ export function SkillsAccordion({ categories }: SkillsAccordionProps) {
       {categories.map((category) => {
         const isOpen = openCategory === category.id;
         const contentId = `skills-content-${category.id}`;
+        const buttonId = `skills-button-${category.id}`;
 
         return (
           <div
             key={category.id}
-            className="border-b border-border duration-300 group-hover:bg-background/10"
+            className={`group border-b border-border transition-colors duration-500 ${
+              isOpen ? "bg-background/10" : ""
+            }`}
           >
             {/* Accordion Header */}
             <button
               type="button"
+              id={buttonId}
               onClick={() => toggleCategory(category.id)}
               aria-expanded={isOpen}
               aria-controls={contentId}
-              className="group flex w-full items-center justify-between gap-6 px-2 py-7 text-left hover:no-underline sm:py-9 md:px-3 md:py-10"
+              className="flex w-full cursor-pointer items-center justify-between gap-6 px-2 py-7 text-left hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:py-9 md:px-3 md:py-10"
             >
               {/* Category Number and Title */}
-              <div className="flex min-w-0 items-center gap-8 sm:gap-12 md:gap-20">
+              <span className="flex min-w-0 items-center gap-8 sm:gap-12 md:gap-20">
                 {/* Category Number */}
-                <span className="shrink-0 font-sans text-[52px] font-black leading-none tracking-tight text-muted-foreground/25 transition-colors duration-300 group-hover:text-muted-foreground/40 sm:text-[68px] md:text-[80px]">
-                  {category.id}
-                </span>
+                <span
+                  aria-hidden="true"
+                  data-number={category.id}
+                  className="decorative-number shrink-0 font-sans text-[52px] font-black leading-none tracking-tight text-muted-foreground/25 transition-colors duration-300 group-hover:text-muted-foreground/40 sm:text-[68px] md:text-[80px]"
+                />
 
                 {/* Category Title */}
-                <span className="truncate font-sans text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary sm:text-2xl md:text-3xl">
+                <span className="truncate font-sans text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-brand sm:text-2xl md:text-3xl">
                   {category.title}
                 </span>
-              </div>
+              </span>
 
               {/* Animated Arrow */}
               <span
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300  group-hover:bg-primary/90 group-hover:text-secondary ${
-                  isOpen ? "rotate-90 bg-primary text-secondary" : ""
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border text-muted-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen
+                    ? "rotate-90 border-brand bg-brand text-brand-foreground"
+                    : "border-border group-hover:border-brand group-hover:bg-brand group-hover:text-brand-foreground"
                 }`}
               >
                 <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
               </span>
             </button>
 
-            {/* Accordion Content with Smooth Animation */}
+            {/* Animated Content */}
             <div
               id={contentId}
+              role="region"
+              aria-labelledby={buttonId}
               aria-hidden={!isOpen}
-              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isOpen
                   ? "grid-rows-[1fr] opacity-100"
                   : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="grid grid-cols-1 gap-10 px-4 pb-10 pt-2 sm:px-12 sm:pb-12 md:grid-cols-2 md:gap-16 md:pl-48 md:pr-12">
+                <div
+                  className={`grid grid-cols-1 gap-10 px-4 pb-10 pt-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-12 sm:pb-12 md:grid-cols-2 md:gap-16 md:pl-48 md:pr-12 ${
+                    isOpen ? "translate-y-0" : "-translate-y-2"
+                  }`}
+                >
                   {/* Category Description */}
                   <div className="max-w-lg">
                     <p className="text-sm leading-7 text-muted-foreground sm:text-base">
