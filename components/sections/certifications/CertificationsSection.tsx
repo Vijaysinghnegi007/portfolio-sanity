@@ -4,7 +4,6 @@ import { CredentialsGrid } from "./CredentialsGrid";
 export function CertificationsSection() {
   return (
     <section
-      id="certifications"
       aria-labelledby="certifications-heading"
       className="relative overflow-hidden px-5 py-24 sm:px-8 lg:px-12 lg:py-32"
     >
@@ -13,7 +12,7 @@ export function CertificationsSection() {
         <div className="mb-12 max-w-2xl">
           <h2
             id="certifications-heading"
-            className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl"
+            className="heading-2"
           >
             Proof of growth
             <span className="block">Recognition of work</span>
@@ -27,12 +26,12 @@ export function CertificationsSection() {
         </div>
 
         {/* Credential count */}
-        <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
-          <p className="text-xs uppercase tracking-[0.2em] ">
+        <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-strong">
             Selected credentials
           </p>
 
-          <p className="text-xs tabular-nums ">
+          <p className="font-mono text-xs tabular-nums text-muted-foreground">
             {String(credentials.length).padStart(2, "0")} Items
           </p>
         </div>

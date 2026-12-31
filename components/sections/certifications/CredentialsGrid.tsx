@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 import { CredentialCard } from "./CredentialCard";
 import type { Credential } from "./types";
 
@@ -12,6 +13,9 @@ interface CredentialsGridProps {
 export function CredentialsGrid({ credentials }: CredentialsGridProps) {
   const [selected, setSelected] = useState<Credential | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Keep the page perfectly still underneath the preview dialog.
+  useScrollLock(selected !== null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -47,6 +51,7 @@ export function CredentialsGrid({ credentials }: CredentialsGridProps) {
             setSelected(null);
           }
         }}
+        data-lenis-prevent
         className="fixed inset-0 m-auto max-h-[90vh] w-[min(90vw,900px)] max-w-none overflow-auto rounded-2xl border  p-4 "
         aria-label="Credential preview"
       >
@@ -54,15 +59,15 @@ export function CredentialsGrid({ credentials }: CredentialsGridProps) {
           <div>
             <div className="mb-4 flex items-center justify-between gap-4">
               <div>
-                <h2 className="text-lg font-semibold">{selected.title}</h2>
-                <p className="text-sm text-white/50">{selected.issuer}</p>
+                <h3 className="text-lg font-semibold">{selected.title}</h3>
+                <p className="text-sm text-muted-foreground">{selected.issuer}</p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close credential preview"
-                className="rounded-full border px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-muted"
+                className="rounded-full border border-brand/50 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-strong transition-colors hover:bg-brand-strong hover:text-brand-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
                 Close
               </button>
@@ -73,6 +78,7 @@ export function CredentialsGrid({ credentials }: CredentialsGridProps) {
                 src={selected.image}
                 alt={`${selected.title} full preview`}
                 fill
+                unoptimized
                 sizes="90vw"
                 className="object-contain"
               />

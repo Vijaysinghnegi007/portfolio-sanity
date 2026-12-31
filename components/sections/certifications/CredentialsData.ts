@@ -7,7 +7,7 @@ export const credentials: Credential[] = [
     issuer: "Axel Web Technologies",
     category: "achievement",
     description: "Recognized for professional contribution and performance.",
-    image: "/credentials/employee-quarter.webp",
+    image: "/employee-quarter.svg",
     variant: "featured",
   },
   {
@@ -17,7 +17,7 @@ export const credentials: Credential[] = [
     category: "certification",
     description:
       "Learning about AI fluency and effective human-AI collaboration.",
-    image: "/credentials/claude-ai-fluency.webp",
+    image: "/claude-ai-fluency.webp",
     variant: "standard",
   },
   {
@@ -26,7 +26,7 @@ export const credentials: Credential[] = [
     issuer: "Anthropic",
     category: "certification",
     description: "An introduction to Claude and its capabilities.",
-    image: "/credentials/claude-101.webp",
+    image: "/claude-101.webp",
     variant: "standard",
   },
   {
@@ -35,7 +35,7 @@ export const credentials: Credential[] = [
     issuer: "OpenAI",
     category: "badge",
     description: "A learning achievement from OpenAI.",
-    image: "/credentials/openai-badge.webp",
+    image: "/openai-learning-badge.webp",
     variant: "compact",
   },
 ];
