@@ -176,7 +176,7 @@ export function TestimonialsSlider({ testimonials }: TestimonialsSliderProps) {
             type="button"
             onClick={goToPrevious}
             aria-label="Previous testimonial"
-            className="group flex min-h-16 items-center justify-between gap-3 border-t border-border px-5 text-xs text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="group flex min-h-16 items-center justify-between gap-3 border-t border-border px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
           >
             <span className="flex items-center gap-3">
               <span
@@ -194,7 +194,7 @@ export function TestimonialsSlider({ testimonials }: TestimonialsSliderProps) {
             type="button"
             onClick={goToNext}
             aria-label="Next testimonial"
-            className="group flex min-h-16 items-center justify-end gap-3 border border-border px-5 text-xs text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring md:border-l-0"
+            className="group flex min-h-16 items-center justify-end gap-3 border border-border px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand transition-colors hover:bg-brand hover:text-brand-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand md:border-l-0"
           >
             Next
             <span
