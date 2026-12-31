@@ -4,6 +4,7 @@ export interface ContactFormLabels {
   phone?: string;
   company?: string;
   service?: string;
+  message?: string;
 }
 
 export interface ContactPlaceholders {
@@ -11,6 +12,7 @@ export interface ContactPlaceholders {
   email?: string;
   phone?: string;
   company?: string;
+  message?: string;
 }
 
 export interface ContactSocialLink {
@@ -47,4 +49,5 @@ export interface ContactFormValues {
   phone: string;
   company: string;
   service: string;
+  message: string;
 }

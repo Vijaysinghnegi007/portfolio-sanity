@@ -1,18 +1,8 @@
-import { Suspense } from "react";
-import dynamic from "next/dynamic";
 import { sanityFetch } from "@/sanity/lib/live";
 import { CONTACT_QUERY } from "@/sanity/lib/queries";
+import ContactForm from "./ContactForm";
 import ContactInfo from "./ContactInfo";
 import type { ContactSectionData, ContactSocialLink } from "./types";
-
-const ContactForm = dynamic(() => import("./ContactForm"), {
-  loading: () => (
-    <div
-      aria-hidden="true"
-      className="min-h-107.5 w-full animate-pulse rounded-3xl border border-border bg-card/50"
-    />
-  ),
-});
 
 const DEFAULT_CONTACT: ContactSectionData = {
   eyebrow: "Get in touch",
@@ -34,7 +24,7 @@ const DEFAULT_CONTACT: ContactSectionData = {
     {
       _key: "linkedin",
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/vijaysinghnegi672",
+      url: "https://www.linkedin.com/in/vijaysinghnegi672/",
     },
     {
       _key: "github",
@@ -70,14 +60,20 @@ async function ContactContent() {
           phone: contact.formLabels.phone ?? undefined,
           company: contact.formLabels.company ?? undefined,
           service: contact.formLabels.service ?? undefined,
+          message: contact.formLabels.message ?? undefined,
         }
       : undefined,
     placeholders: contact?.placeholders
       ? {
           name: contact.placeholders.name ?? undefined,
-          email: contact.placeholders.email ?? undefined,
+          email:
+            contact.placeholders.email &&
+            !/example\.com/i.test(contact.placeholders.email)
+              ? contact.placeholders.email
+              : "you@email.com",
           phone: contact.placeholders.phone ?? undefined,
           company: contact.placeholders.company ?? undefined,
+          message: contact.placeholders.message ?? undefined,
         }
       : undefined,
     serviceOptions: contact?.serviceOptions?.length
@@ -88,7 +84,7 @@ async function ContactContent() {
   };
 
   return (
-    <div className="container flex items-start md:justify-between gap-12 lg:flex-row lg:gap-24">
+    <div className="container flex flex-col items-stretch gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-24">
       <ContactInfo contact={contactData} />
       <ContactForm contact={contactData} />
     </div>
@@ -101,16 +97,7 @@ export default function ContactSection() {
       aria-label="Contact"
       className="relative w-full overflow-hidden px-5 py-20 text-foreground sm:px-8 md:py-24 lg:px-12 lg:py-28"
     >
-      <Suspense
-        fallback={
-          <div
-            aria-hidden="true"
-            className="mx-auto min-h-120 container animate-pulse rounded-3xl bg-muted/20"
-          />
-        }
-      >
-        <ContactContent />
-      </Suspense>
+      <ContactContent />
     </section>
   );
 }

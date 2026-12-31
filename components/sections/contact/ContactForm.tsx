@@ -1,41 +1,26 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 
-import { motion } from "motion/react";
-
+import { SlideSwapButton } from "@/components/ui/slide-swap-button";
 import type { ContactFormProps, ContactFormValues } from "./types";
 
 export default function ContactForm({ contact }: ContactFormProps) {
-  // Hydration-safe reduced motion preference
-  const [shouldReduceMotion, setShouldReduceMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const updateMotionPreference = () => {
-      setShouldReduceMotion(mediaQuery.matches);
-    };
-
-    updateMotionPreference();
-
-    mediaQuery.addEventListener("change", updateMotionPreference);
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateMotionPreference);
-    };
-  }, []);
-
   const [formData, setFormData] = useState<ContactFormValues>({
     name: "",
     email: "",
     phone: "",
     company: "",
     service: contact.serviceOptions[0] ?? "",
+    message: "",
   });
 
+  const [submitStatus, setSubmitStatus] = useState<string>("");
+
   const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    event: ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
   ) => {
     const { name, value } = event.target;
 
@@ -48,7 +33,9 @@ export default function ContactForm({ contact }: ContactFormProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const subject = encodeURIComponent(`Portfolio Inquiry - ${formData.name}`);
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry - ${formData.name || "Website visitor"}`,
+    );
 
     const body = encodeURIComponent(
       [
@@ -61,40 +48,34 @@ export default function ContactForm({ contact }: ContactFormProps) {
         `Phone: ${formData.phone || "Not provided"}`,
         `Company: ${formData.company || "Not provided"}`,
         `Service: ${formData.service}`,
+        "",
+        "Project details:",
+        formData.message,
       ].join("\n"),
+    );
+
+    setSubmitStatus(
+      `Opening your email app with this enquiry. If nothing opens, email ${contact.email} directly.`,
     );
 
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
   };
 
-  const inputClass = [
-    "h-[50px] w-full rounded-xl border border-input",
-    "bg-background/60 px-4 text-sm text-foreground",
+  const fieldClass = [
+    "w-full rounded-xl border border-input",
+    "bg-background/60 px-4 text-base text-foreground",
     "placeholder:text-muted-foreground/60",
     "outline-none transition-all duration-300",
     "focus:border-ring focus:ring-2 focus:ring-ring/20",
   ].join(" ");
 
+  const inputClass = `${fieldClass} h-[52px]`;
+
   const labelClass =
-    "mb-2 block text-[9px] font-medium uppercase tracking-[1.3px] text-muted-foreground";
+    "mb-2 block text-[10px] font-medium uppercase tracking-[1.3px] text-muted-foreground";
 
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.7,
-        ease: "easeOut",
-      }}
-      className="relative w-full rounded-[28px] border border-border bg-card p-5 shadow-sm sm:p-7 md:p-8 lg:p-9"
-    >
+    <div className="relative w-full min-w-0 rounded-[28px] border border-border bg-card p-5 shadow-sm sm:p-7 md:p-8 lg:max-w-xl lg:p-9">
       {/* Form Header */}
       <div className="mb-9 flex items-center gap-3">
         <svg
@@ -115,7 +96,13 @@ export default function ContactForm({ contact }: ContactFormProps) {
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form
+        action={`mailto:${contact.email}`}
+        method="post"
+        encType="text/plain"
+        onSubmit={handleSubmit}
+        className="space-y-5"
+      >
         {/* Full Name & Email */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
@@ -149,7 +136,7 @@ export default function ContactForm({ contact }: ContactFormProps) {
               required
               maxLength={254}
               autoComplete="email"
-              placeholder={contact.placeholders?.email || "name@example.com"}
+              placeholder={contact.placeholders?.email || "you@email.com"}
               value={formData.email}
               onChange={handleChange}
               className={inputClass}
@@ -227,26 +214,46 @@ export default function ContactForm({ contact }: ContactFormProps) {
           </div>
         </div>
 
-        {/* Submit */}
-        <button
-          type="submit"
-          className="group flex h-14.5 w-full items-center justify-center gap-3 rounded-2xl border border-primary/70 bg-transparent px-5 text-[11px] font-semibold uppercase tracking-[1.5px] text-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          {contact.submitLabel || "Submit Inquiry"}
+        {/* Project details */}
+        <div>
+          <label htmlFor="contact-message" className={labelClass}>
+            {contact.formLabels?.message || "Project Details"} *
+          </label>
 
-          <motion.span
-            aria-hidden="true"
-            animate={shouldReduceMotion ? undefined : { x: [0, 4, 0] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            →
-          </motion.span>
-        </button>
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            rows={5}
+            maxLength={2000}
+            placeholder={
+              contact.placeholders?.message ||
+              "Tell me about your project, goals, pages or features, and your preferred timeline."
+            }
+            value={formData.message}
+            onChange={handleChange}
+            className={`${fieldClass} min-h-[132px] resize-y py-3 leading-relaxed`}
+          />
+        </div>
+
+        {/* Submit */}
+        <SlideSwapButton type="submit" className="w-full">
+          {contact.submitLabel || "Submit Inquiry"}
+        </SlideSwapButton>
+
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Your details are used only to reply to this enquiry. Submitting opens
+          your email app with the message ready to send.
+        </p>
+
+        <p
+          role="status"
+          aria-live="polite"
+          className="text-xs leading-relaxed text-brand-strong"
+        >
+          {submitStatus}
+        </p>
       </form>
-    </motion.div>
+    </div>
   );
 }

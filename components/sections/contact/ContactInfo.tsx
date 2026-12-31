@@ -1,19 +1,23 @@
+import { SlideSwapButton } from "@/components/ui/slide-swap-button";
 import type { ContactInfoProps } from "./types";
 
 export default function ContactInfo({ contact }: ContactInfoProps) {
   return (
-    <div className="flex flex-col items-start">
+    <div className="flex w-full min-w-0 flex-col items-start">
       {/* Eyebrow */}
       <div className="mb-6 flex items-center gap-3">
-        <span className="h-px w-9 bg-border" />
+        <span
+          aria-hidden="true"
+          className="eyebrow-line h-0.5 w-10 rounded-full"
+        />
 
-        <span className="text-[10px] font-medium uppercase tracking-[3px] text-muted-foreground">
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[2.5px] text-brand-strong">
           {contact.eyebrow}
         </span>
       </div>
 
       {/* Heading */}
-      <h2 className=" whitespace-pre-line  max-w-2xl text-[clamp(3rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
+      <h2 className="heading-2 max-w-2xl whitespace-pre-line">
         {contact.heading}
       </h2>
 
@@ -23,32 +27,33 @@ export default function ContactInfo({ contact }: ContactInfoProps) {
       </p>
 
       {/* Email */}
-      <a
-        href={`mailto:${contact.email}`}
-        className="group mt-9 inline-flex min-h-[58px] max-w-full items-center gap-3 rounded-full border border-primary/60 px-5 text-xs font-semibold tracking-wide text-foreground transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground sm:px-8"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-          className="shrink-0"
+      <div className="mt-9 max-w-full">
+        <SlideSwapButton
+          href={`mailto:${contact.email}`}
+          icon={
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          }
         >
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="m3 7 9 6 9-6" />
-        </svg>
-
-        <span className="break-all">{contact.email}</span>
-      </a>
+          <span className="break-all normal-case tracking-[0.08em]">
+            {contact.email}
+          </span>
+        </SlideSwapButton>
+      </div>
 
       {/* Phone */}
       {contact.phone && (
         <a
           href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-          className="mt-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="link-brand mt-4 text-sm font-medium"
         >
           {contact.phone}
         </a>
@@ -66,7 +71,7 @@ export default function ContactInfo({ contact }: ContactInfoProps) {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[10px] font-medium uppercase tracking-[1.5px] text-muted-foreground transition-colors duration-300 hover:text-foreground"
+              className="font-mono text-[10px] font-semibold uppercase tracking-[1.5px] text-brand-strong underline-offset-4 transition-colors duration-300 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               {social.label}
               <span aria-hidden="true"> ↗</span>
