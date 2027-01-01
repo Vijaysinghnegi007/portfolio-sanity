@@ -4,6 +4,7 @@ import "../globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import {
   SITE_DESCRIPTION,
+  SITE_FULL_NAME,
   SITE_HOME_URL,
   SITE_NAME,
   SITE_OG_IMAGE,
@@ -73,6 +74,19 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  authors: [
+    {
+      name: SITE_FULL_NAME,
+      url: SITE_URL,
+    },
+  ],
+
+  creator: SITE_FULL_NAME,
+  publisher: SITE_FULL_NAME,
+
+  category: "Technology",
+
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {

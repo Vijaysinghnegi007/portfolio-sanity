@@ -1,0 +1,119 @@
+import Link from "next/link";
+import { ArrowUp } from "lucide-react";
+import { SocialIcon, type SocialPlatform } from "@/components/ui/social-icons";
+
+const footerLinks = [
+  { label: "Home", href: "/#top" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
+] as const;
+
+const socialLinks: { platform: SocialPlatform; href: string; label: string }[] =
+  [
+    {
+      platform: "github",
+      href: "https://github.com/Vijaysinghnegi007",
+      label: "GitHub",
+    },
+    {
+      platform: "linkedin",
+      href: "https://www.linkedin.com/in/vijaysinghnegi672/",
+      label: "LinkedIn",
+    },
+    // Add these when you have the actual handles for Instagram and Behance:
+    // { platform: "instagram", href: "https://instagram.com/<handle>", label: "Instagram" },
+    // { platform: "behance", href: "https://behance.net/<handle>", label: "Behance" },
+  ];
+
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+
+export default function PortfolioFooter() {
+  return (
+    <footer className="relative overflow-hidden border-t border-border text-foreground">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--foreground)_8%,transparent),transparent_65%)]"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-12">
+        {/* Links */}
+        <div className="grid gap-12 py-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <Link
+              href="/"
+              className={`inline-block text-xl font-semibold tracking-tight transition-colors hover:text-brand ${focusRing}`}
+            >
+              Vijay<span className="text-brand">.</span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-7 text-muted-foreground">
+              Web Designer &amp; Frontend Developer focused on building
+              thoughtful digital experiences.
+            </p>
+          </div>
+
+          <nav aria-labelledby="footer-nav-heading">
+            <h3
+              id="footer-nav-heading"
+              className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"
+            >
+              Navigation
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
+              {footerLinks.map(({ label, href }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className={`link-brand text-sm font-medium ${focusRing}`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Connect
+            </h3>
+            <ul className="flex flex-wrap gap-3">
+              {socialLinks.map(({ platform, href, label }) => (
+                <li key={platform}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (opens in a new tab)`}
+                    title={label}
+                    className={`flex size-11 items-center justify-center rounded-full border border-brand/50 text-brand transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-brand-foreground ${focusRing}`}
+                  >
+                    <SocialIcon platform={platform} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-5 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Vijay Negi. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Designed &amp; built with care.
+          </p>
+          <a
+            href="#top"
+            className={`link-brand inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[1.5px] ${focusRing}`}
+          >
+            Back to top
+            <ArrowUp aria-hidden="true" size={14} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
