@@ -1,15 +1,16 @@
 import { Suspense, type ReactNode } from "react";
 
-import PortfolioNavigation from "./PortfolioNavigation";
-import PortfolioFooter from "./sections/Footer";
+import PortfolioNavigation from "./layout/PortfolioNavigation";
+import PortfolioFooter from "./layout/Footer";
 import AboutSection from "./sections/AboutSection";
-import SkillsSection from "./sections/SkillsSection";
-import TestimonialsSection from "./sections/TestimonialsSection";
+import SkillsSection from "./sections/skills/SkillsSection";
+import TestimonialsSection from "./sections/testmonials/TestimonialsSection";
 import HeroSection from "./sections/hero/HeroSection";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import FAQSection from "./sections/faq/FAQSection";
 import { CertificationsSection } from "./sections/certifications/CertificationsSection";
 import ContactSection from "./sections/contact/ContactSection";
+import { ExperienceSection } from "./sections/experience/ExperienceSection";
 
 type LayerProps = {
   id?: string;
@@ -30,7 +31,7 @@ function Layer({ id, z, children }: LayerProps) {
 export default function PortfolioContent() {
   return (
     <>
-      <main id="top" className="relative z-10 inset-0">
+      <div id="top" className="relative z-10 inset-0">
         <Layer z="z-10">
           <HeroSection />
         </Layer>
@@ -65,10 +66,13 @@ export default function PortfolioContent() {
         <Layer id="certifications" z="z-50">
           <CertificationsSection />
         </Layer>
+        <Layer id="experience" z="z-50">
+          <ExperienceSection />
+        </Layer>
         <Layer id="contact" z="z-60">
           <ContactSection />
         </Layer>
-      </main>
+      </div>
 
       <PortfolioFooter />
       <PortfolioNavigation />
