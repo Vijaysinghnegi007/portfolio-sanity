@@ -20,16 +20,15 @@ function normalizeUrl(value?: string | null) {
     const normalized = `${url.hostname}${url.pathname}`.toLowerCase();
 
     if (
-      url.hostname.toLowerCase() === "portfolio-sanity-beta.vercel.app"
+      url.hostname.toLowerCase() ===
+      "https://portfolio.vijaysinghnegi672.workers.dev/"
     ) {
       return SITE_URL;
     }
 
     if (
       KNOWN_DEAD_URLS.some(
-        (deadUrl) =>
-          normalized === deadUrl ||
-          normalized === `${deadUrl}/`,
+        (deadUrl) => normalized === deadUrl || normalized === `${deadUrl}/`,
       )
     ) {
       return null;

@@ -125,13 +125,13 @@ export default function ProjectCard({
     <article
       id={slug ? `project-${slug}` : undefined}
       aria-label={`${title}, project ${index + 1} of ${total}`}
-      className="relative mx-auto grid min-h-svh w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 max-lg:border-b max-lg:border-border max-lg:last:border-b-0 lg:h-full lg:min-h-0 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-12 xl:gap-16 xl:px-20 xl:py-16"
+      className="relative mx-auto grid min-h-svh w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 max-lg:border-b max-lg:border-border max-lg:last:border-b-0 lg:min-h-0 lg:w-full lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:rounded-3xl lg:border lg:border-border lg:bg-card/40 lg:p-8 lg:shadow-2xl xl:gap-12 xl:p-10"
     >
       {/* Decorative project number */}
       <span
         aria-hidden="true"
         data-number={number}
-        className="decorative-number pointer-events-none absolute left-0 top-4 z-0 select-none font-sans text-[clamp(7rem,18vw,18rem)] font-black leading-none tracking-tighter text-brand opacity-[0.07] sm:top-8"
+        className="decorative-number pointer-events-none absolute left-0 top-4 z-0 select-none font-sans text-[clamp(7rem,18vw,18rem)] font-black leading-none tracking-tighter text-brand opacity-[0.07] sm:top-8 lg:left-6 lg:top-6"
       />
 
       {/* Project image */}
@@ -146,7 +146,7 @@ export default function ProjectCard({
               alt={imageAlt}
               fill
               unoptimized
-              sizes="(max-width: 1024px) 90vw, 52vw"
+              sizes="(max-width: 1024px) 90vw, 42vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
             />
           ) : (

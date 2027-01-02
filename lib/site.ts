@@ -4,9 +4,9 @@ export const SITE_NAME = "Vijay Singh Negi";
 export const SITE_FULL_NAME = "Vijay Singh Negi";
 export const SITE_ROLE = "Frontend Developer & Web Designer";
 export const SITE_TITLE =
-  "Vijay Singh Negi | Freelance Frontend Developer in Dehradun";
+  "Vijay Singh Negi | Frontend Developer & Web Designer in Dehradun";
 export const SITE_DESCRIPTION =
-  "Freelance frontend developer & web designer in Dehradun, India. I build fast, accessible sites with Next.js, React, TypeScript and Sanity CMS.";
+  "Vijay Singh Negi, a frontend developer and web designer in Dehradun, India. Building responsive, accessible websites and web applications with React, Next.js and TypeScript and Sanity CMS.";
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.webp`;
 export const SITE_LAST_MODIFIED = "2026-12-29T00:00:00.000Z";
 export const SITE_HERO_IDENTITY =

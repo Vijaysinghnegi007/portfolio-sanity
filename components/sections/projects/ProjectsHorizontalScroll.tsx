@@ -11,27 +11,44 @@ type ProjectsHorizontalScrollProps = {
   projects: Project[];
 };
 
+// Desktop slides are narrower than the viewport so the next panel peeks in
+// from the right. Values are in `vw` to match the classes and translate below.
+const SLIDE_WIDTH_VW = 76;
+const SLIDE_GAP_VW = 2;
+const SLIDE_LEFT_GUTTER_VW = 6;
+
 export default function ProjectsHorizontalScroll({
   projects,
 }: ProjectsHorizontalScrollProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Intro panel +   project panel one by one + outro panel.
+  // Intro panel + project panels one by one + outro panel.
   const slideCount = projects.length + 2;
-  const slideWidth = `${100 / slideCount}%`;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  // The track is `slideCount * 100%` wide, so this percentage translates it
-  // by exactly `slideCount - 1` viewport widths.
-  const x = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", `-${((slideCount - 1) / slideCount) * 100}%`],
+  // Each step moves one slide width plus the gap so the active slide lands at
+  // the left gutter and the next one peeks in on the right. The final step
+  // stops 6vw early so the outro panel rests centered in the viewport.
+  const lastIndex = slideCount - 1;
+  const slideStepVW = SLIDE_WIDTH_VW + SLIDE_GAP_VW;
+  const centerOffsetVW = (100 - SLIDE_WIDTH_VW) / 2 - SLIDE_LEFT_GUTTER_VW;
+  const scrollStops = Array.from(
+    { length: slideCount },
+    (_, index) => index / lastIndex,
   );
+  const xStops = Array.from({ length: slideCount }, (_, index) => {
+    const distanceVW =
+      index === lastIndex
+        ? index * slideStepVW - centerOffsetVW
+        : index * slideStepVW;
+    return `-${distanceVW}vw`;
+  });
+
+  const x = useTransform(scrollYProgress, scrollStops, xStops);
   const progressHeight = useTransform(scrollYProgress, [1], ["4px"]);
 
   return (
@@ -47,28 +64,12 @@ export default function ProjectsHorizontalScroll({
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden bg-transparent max-lg:static! max-lg:h-auto! max-lg:overflow-visible!">
         <motion.div
-          className="flex h-full max-lg:h-auto! max-lg:w-full! max-lg:flex-col! max-lg:transform-none! will-change-transform"
-          style={{
-            x,
-            width: `${slideCount * 100}%`,
-          }}
+          className="flex h-full w-full max-lg:h-auto! max-lg:flex-col! max-lg:transform-none! lg:w-max lg:gap-[8vw] lg:pl-[8vw] will-change-transform"
+          style={{ x }}
         >
           {/* Intro panel */}
-          <div
-            className="flex h-full shrink-0 items-center max-lg:h-auto! max-lg:w-full!"
-            style={{ width: slideWidth }}
-          >
-            <div className="flex w-full  flex-col justify-center px-5 py-20 sm:px-8 lg:px-12 lg:py-16 xl:px-20">
-              <div className="mb-6 flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="eyebrow-line h-0.5 w-10 rounded-full"
-                />
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-strong">
-                  Selected Work
-                </p>
-              </div>
-
+          <div className="flex h-full shrink-0 items-center max-lg:h-auto! max-lg:w-full! lg:w-2xl">
+            <div className="flex w-full flex-col justify-center px-5 py-20 sm:px-8 lg:max-w-3xl lg:px-0 lg:py-16">
               <h2 id="projects-heading" className="heading-2 max-w-5xl">
                 Featured
                 <br />
@@ -109,8 +110,7 @@ export default function ProjectsHorizontalScroll({
           {projects.map((project, index) => (
             <div
               key={project._id}
-              className="h-full shrink-0 max-lg:h-auto! max-lg:w-full!"
-              style={{ width: slideWidth }}
+              className="flex h-full shrink-0 items-center justify-center max-lg:h-auto! max-lg:w-full! lg:w-[76vw]"
             >
               <ProjectCard
                 project={project}
@@ -121,16 +121,13 @@ export default function ProjectsHorizontalScroll({
           ))}
 
           {/* Outro panel */}
-          <div
-            className="flex h-full shrink-0 items-center max-lg:h-auto! max-lg:w-full!"
-            style={{ width: slideWidth }}
-          >
-            <div className="mx-auto w-full max-w-[1600px] px-5 py-20 sm:px-8 lg:px-12 lg:py-16 xl:px-20">
+          <div className="flex h-full shrink-0 items-center max-lg:h-auto! max-lg:w-full! lg:w-[76vw]">
+            <div className="mx-auto flex w-full max-w-[1600px] justify-center px-5 py-20 sm:px-8 lg:px-0 lg:py-16">
               <a
                 href="https://github.com/Vijaysinghnegi007"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex w-full max-w-lg flex-col gap-6 rounded-3xl border border-border bg-card/40 p-8 transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:p-12"
+                className="group flex w-full max-w-xl flex-col gap-6 rounded-3xl border border-border bg-card/40 p-8 transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:p-12"
               >
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                   More on GitHub
